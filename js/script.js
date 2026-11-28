@@ -124,6 +124,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     }, { once: true });
   }
 
+  const formatPackagePrice = (value) => {
+    const amount = Number(value);
+    if (!Number.isFinite(amount)) return "Hubungi Kami";
+    if (amount >= 1000000) {
+      const millions = amount / 1000000;
+      const formatted = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 }).format(millions);
+      return formatted + " jt";
+    }
+    return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(amount);
+  };
+
   if (!grid) return;
   grid.textContent = "Memuat paket perjalanan…";
   const { data, error } = await db
@@ -192,9 +203,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const numericPrice = Number(value);
       rateValue.textContent = value === null || value === undefined || value === ""
         ? "Hubungi Kami"
-        : Number.isFinite(numericPrice)
-          ? new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(numericPrice)
-          : "Hubungi Kami";
+        : formatPackagePrice(numericPrice);
       rate.append(rateLabel, rateValue);
       rates.append(rate);
     });
@@ -208,7 +217,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const legacyValue = document.createElement("strong");
       const numericLegacyPrice = Number(item.price);
       legacyValue.textContent = Number.isFinite(numericLegacyPrice)
-        ? new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(numericLegacyPrice)
+        ? formatPackagePrice(numericLegacyPrice)
         : String(item.price);
       legacyRate.append(legacyLabel, legacyValue);
       rates.append(legacyRate);
