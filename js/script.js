@@ -203,11 +203,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     const details = document.createElement("ul");
     details.className = "package-details";
     const detailItems = [
-      ["▦", item.departure_date ? new Date(item.departure_date + "T00:00:00").toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" }) : ""],
-      ["▤", item.makkah_hotel ? "Hotel " + item.makkah_hotel + " (Makkah)" : ""],
-      ["▤", item.madinah_hotel ? "Hotel " + item.madinah_hotel + " (Madinah)" : ""],
-      ["✈", item.airline || ""],
-      ["⌖", item.airport || ""]
+      ["📅", item.departure_date ? new Date(item.departure_date + "T00:00:00").toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" }) : ""],
+      ["🏨", item.makkah_hotel ? "Hotel " + item.makkah_hotel + " (Makkah)" : ""],
+      ["🏨", item.madinah_hotel ? "Hotel " + item.madinah_hotel + " (Madinah)" : ""],
+      ["✈️", item.airline || ""],
+      ["📍", item.airport || ""]
     ];
     detailItems.forEach(([symbol, value]) => {
       if (!value) return;
