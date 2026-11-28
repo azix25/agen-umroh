@@ -136,9 +136,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       return formatted + " jt";
     }
     if (amount >= 10000) {
-      // Harga lama disimpan dalam angka ribuan juta; pertahankan semua digit,
-      // misalnya 31500 ditampilkan sebagai 31.500 jt (bukan 31,5 jt).
-      const formatted = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(amount);
+      // Data lama menyimpan ribuan rupiah: 31500 berarti Rp31.500.000.
+      const formatted = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 }).format(amount / 1000);
       return formatted + " jt";
     }
     // Semua harga paket ditampilkan tanpa simbol atau kata mata uang.
@@ -294,7 +293,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     priceHeading.textContent = "Harga mulai :";
     const startingPrice = document.createElement("strong");
     startingPrice.className = "package-starting-price";
-    const validPrices = rateItems.map(([, value]) => Number(value)).filter(value => Number.isFinite(value) && value > 0);
+    const validPrices = rateItems.map(([, value]) => Number(value)).filter(value => Number.isFinite(value) && value > 0).map(value => value >= 10000 && value < 1000000 ? value * 1000 : value);
     const legacyPrice = Number(item.price);
     const lowestPrice = validPrices.length ? Math.min(...validPrices) : (Number.isFinite(legacyPrice) && legacyPrice > 0 ? legacyPrice : null);
     startingPrice.textContent = lowestPrice === null ? "Hubungi Kami" : "IDR " + new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(lowestPrice);
