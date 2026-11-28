@@ -183,22 +183,34 @@ document.addEventListener("DOMContentLoaded", async () => {
     rates.className = "package-rates";
     const rateItems = [["QUAD", item.quad_price], ["TRIPLE", item.triple_price], ["DOUBLE", item.double_price]];
     const hasTierRates = rateItems.some(([, value]) => value !== null && value !== undefined && value !== "");
-    if (hasTierRates) {
-      rateItems.forEach(([label, value]) => {
-        if (value === null || value === undefined || value === "") return;
-        const rate = document.createElement("div");
-        rate.className = "package-rate";
-        const rateLabel = document.createElement("span");
-        rateLabel.textContent = label;
-        const rateValue = document.createElement("strong");
-        rateValue.textContent = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(value);
-        rate.append(rateLabel, rateValue);
-        rates.append(rate);
-      });
-    } else if (price) {
+    rateItems.forEach(([label, value]) => {
+      const rate = document.createElement("div");
+      rate.className = "package-rate";
+      const rateLabel = document.createElement("span");
+      rateLabel.textContent = label;
+      const rateValue = document.createElement("strong");
+      const numericPrice = Number(value);
+      rateValue.textContent = value === null || value === undefined || value === ""
+        ? "Hubungi Kami"
+        : Number.isFinite(numericPrice)
+          ? new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(numericPrice)
+          : "Hubungi Kami";
+      rate.append(rateLabel, rateValue);
+      rates.append(rate);
+    });
+
+    // Harga umum lama tetap ditampilkan bila harga tipe kamar belum diisi.
+    if (!hasTierRates && item.price !== null && item.price !== undefined && item.price !== "") {
       const legacyRate = document.createElement("div");
       legacyRate.className = "package-rate package-rate-legacy";
-      legacyRate.textContent = price;
+      const legacyLabel = document.createElement("span");
+      legacyLabel.textContent = "HARGA UMUM";
+      const legacyValue = document.createElement("strong");
+      const numericLegacyPrice = Number(item.price);
+      legacyValue.textContent = Number.isFinite(numericLegacyPrice)
+        ? new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(numericLegacyPrice)
+        : String(item.price);
+      legacyRate.append(legacyLabel, legacyValue);
       rates.append(legacyRate);
     }
 
