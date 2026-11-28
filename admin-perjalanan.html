@@ -43,9 +43,64 @@
 .admin-section-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;background:#f3eadb;color:#8a6938;border-radius:10px;font-size:20px}
 .admin-tip{padding:13px 15px;background:#f7f4ed;border:1px solid #eee5d5;border-radius:8px;color:#776344;font-size:12px;line-height:1.6;margin:16px 0}
 @media(max-width:640px){.admin-page{padding:14px 12px 36px}.admin-topbar{padding:14px 15px;align-items:flex-start}.admin-top-actions{flex-direction:column;align-items:flex-end;gap:8px}.admin-card{padding:19px}.admin-grid{grid-template-columns:1fr}.package-edit-row{grid-template-columns:1fr}.admin-section-head{gap:10px}.admin-section-icon{width:36px;height:36px;flex-basis:36px}}
-.admin-packages-page .packages-link{background:var(--admin-deep);border-color:var(--admin-deep);color:#fff}.admin-packages-page .images-link{background:#fff;color:#596a6e}</style>
+.admin-packages-page .packages-link{background:var(--admin-deep);border-color:var(--admin-deep);color:#fff}.admin-packages-page .images-link{background:#fff;color:#596a6e}
+/* Penyegaran panel admin dan daftar paket. */
+.admin-page{background:linear-gradient(180deg,#f7f8f5 0%,#eef1ed 100%)}
+.admin-wrap{max-width:1120px}
+.admin-topbar{position:sticky;top:10px;z-index:20}
+.admin-card{border-radius:14px}
+.admin-nav a{transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.admin-nav a:hover{transform:translateY(-1px);border-color:#c9a66b}
+.packages-panel{padding:24px}
+#package-editor.package-editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.package-summary-card{min-width:0;padding:18px;border:1px solid #e2e7e1;border-radius:12px;background:#fff;box-shadow:0 4px 14px rgba(16,43,54,.045);display:flex;flex-direction:column;gap:12px}
+.package-summary-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.package-summary-top h3{margin:0;color:#172f38;font-size:16px}
+.package-summary-badge{display:inline-flex;padding:6px 9px;border-radius:30px;background:#f5f1e8;color:#80643a;font-size:10px;font-weight:700}
+.package-summary-name{font-size:16px;line-height:1.4;color:#243c43}
+.package-summary-description{margin:0!important;min-height:36px;font-size:12px!important}
+.package-summary-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.package-summary-rates span{padding:8px 5px;border:1px solid #e9ece7;border-radius:7px;background:#fafbf9;text-align:center;color:#6b5942;font-size:10px;font-weight:700;overflow-wrap:anywhere}
+.package-edit-trigger{width:100%;min-height:44px}
+.package-modal[hidden]{display:none!important}
+.package-modal{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:16px}
+.package-modal-backdrop{position:absolute;inset:0;background:rgba(8,23,29,.68);backdrop-filter:blur(3px)}
+.package-modal-dialog{position:relative;z-index:1;width:min(820px,100%);max-height:min(92dvh,900px);overflow-y:auto;padding:22px;background:#fff;border:1px solid #e0e5df;border-radius:16px;box-shadow:0 22px 70px rgba(0,0,0,.25)}
+.package-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-bottom:16px;border-bottom:1px solid #e9ece8;margin-bottom:18px}
+.package-modal-kicker{font-size:10px;letter-spacing:1.8px;color:#a27d43;font-weight:800}
+.package-modal-head h2{margin:5px 0 4px;color:#172f38;font-size:24px}
+.package-modal-head p{margin:0;color:#718087;font-size:12px}
+.package-modal-close{width:40px;height:40px;flex:0 0 40px;border:1px solid #e1e5e0;border-radius:9px;background:#f7f8f6;color:#243c43;font-size:25px;cursor:pointer}
+.package-modal-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.package-modal-field{display:grid;gap:7px;min-width:0;color:#263b41;font-size:12px;font-weight:700}
+.package-modal-field input,.package-modal-field textarea{width:100%;min-width:0;box-sizing:border-box;min-height:46px;margin:0;padding:11px 12px;border:1px solid #d6ddd6;border-radius:7px;background:#fff;color:#243c43;font:500 14px "DM Sans",sans-serif}
+.package-modal-field textarea{min-height:100px;resize:vertical}
+.package-modal-field input[type=checkbox]{width:22px;min-height:22px;accent-color:#72a928}
+.package-modal-field:has(input[type=checkbox]){display:flex;align-items:center;justify-content:space-between;flex-direction:row;padding:12px;border:1px solid #e6eae5;border-radius:8px;background:#fafbf9}
+.package-modal-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid #e9ece8}
+.package-modal-danger,.package-modal-main-actions{display:flex;gap:8px;flex-wrap:wrap}
+.package-modal-danger .package-reset{background:#718087}
+.package-modal-danger .package-delete{background:#8b3434}
+.package-modal-main-actions .package-cancel{background:#edf0ed;color:#263b41}
+.package-modal-status{margin-top:10px}
+body.package-modal-open{overflow:hidden}
+@media(max-width:700px){
+ .admin-page{padding:14px 10px 34px}
+ .admin-topbar{position:relative;top:auto}
+ #package-editor.package-editor{grid-template-columns:1fr}
+ .package-modal{padding:8px;align-items:flex-end}
+ .package-modal-dialog{width:100%;max-height:94dvh;padding:16px 13px;border-radius:15px 15px 10px 10px}
+ .package-modal-fields{grid-template-columns:1fr;gap:12px}
+ .package-modal-head h2{font-size:21px}
+ .package-modal-actions{align-items:stretch;flex-direction:column}
+ .package-modal-danger,.package-modal-main-actions{display:grid;grid-template-columns:1fr 1fr}
+ .package-modal-main-actions .package-save{grid-column:1/-1}
+ .package-modal-actions .admin-btn{min-height:44px;padding:11px 10px}
+}
+
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js" defer></script>
-<script src="js/admin.js?v=20261128-package9" defer></script>
+<script src="js/admin.js?v=20261129-adminpopup1" defer></script>
 </head><body><main class="admin-page admin-packages-page"><div class="admin-wrap">
 <header class="admin-topbar"><a class="brand admin-brand" href="index.html"><span class="brand-mark">DH</span><span><strong>DARUL HAROMAIN</strong><small>ADMINISTRATOR</small></span></a><div class="admin-top-actions"><a class="admin-back" href="index.html">← Website</a></div></header>
 <section class="admin-card" id="login-panel">
