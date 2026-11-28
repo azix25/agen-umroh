@@ -1,15 +1,13 @@
 # Panduan Admin DARUL HAROMAIN
 
-Halaman admin: https://azix25.github.io/agen-umroh/admin.html
+Website utama: https://darulharomain.id  
+Halaman admin gambar dan logo: https://darulharomain.id/admin.html  
+Halaman admin paket/perjalanan: https://darulharomain.id/admin-perjalanan.html
 
-## 1. Buat akun admin
-1. Buka Supabase Dashboard untuk project `nqwqlhcwiwprsbcdadhy`.
-2. Masuk ke **Authentication → Users → Add user**.
-3. Buat satu akun admin dengan email dan password yang kuat. Jangan aktifkan pendaftaran publik untuk pengunjung.
-4. Salin **User UID** akun yang baru dibuat.
-
-## 2. Berikan izin admin
-Buka **SQL Editor** di project Supabase, lalu jalankan SQL berikut dengan mengganti UID contoh:
+## 1. Akun administrator
+1. Buat akun admin melalui Supabase Dashboard → Authentication → Users.
+2. Salin User UID akun tersebut.
+3. Daftarkan UID pada tabel privat `private.darul_haramain_admins` melalui SQL Editor:
 
 ```sql
 insert into private.darul_haramain_admins (user_id)
@@ -17,21 +15,31 @@ values ('GANTI_DENGAN_USER_UID_ADMIN')
 on conflict (user_id) do nothing;
 ```
 
-Hanya UID yang tercatat pada tabel privat ini yang memperoleh izin mengelola gambar. Jangan pernah menaruh service_role/secret key di HTML atau JavaScript.
+Jangan aktifkan pendaftaran publik untuk pengunjung. Gunakan password kuat dan jangan membagikan akun administrator.
 
-## 3. Masuk dan unggah gambar
-1. Buka halaman admin di atas.
-2. Masuk dengan email dan password admin.
-3. Pilih gambar jadwal atau salah satu dari tujuh foto paket.
-4. Klik **Simpan Gambar**. Gambar akan disimpan permanen di Supabase Storage.
-5. Buka halaman utama untuk melihat hasilnya.
+## 2. Login dan pengelolaan konten
+- Masuk melalui salah satu halaman admin dengan akun yang telah diberi izin.
+- `admin.html` mengelola logo utama, gambar jadwal, dan foto paket.
+- `admin-perjalanan.html` mengelola data paket, harga QUAD/TRIPLE/DOUBLE, jadwal, fasilitas, tambah paket, reset tulisan/harga, dan hapus paket.
+- Reset data paket hanya mengosongkan tulisan dan harga; foto paket tetap tersimpan.
+- Hapus paket menghapus baris paket dari tabel `package_details` dan mencoba menghapus foto terkait dari Storage.
+- Foto diterima dalam format JPG, PNG, atau WEBP dengan ukuran maksimal 10 MB.
+- Paket dapat ditambah hingga batas 30 nomor paket.
 
-Format yang diterima: JPG, PNG, WEBP. Maksimal 10 MB per gambar.
+## 3. Penyimpanan gambar
+Gambar disimpan di Supabase Storage pada bucket `darul-haramain-images`:
+- `logo-main` untuk logo website.
+- `schedule-main` untuk gambar jadwal.
+- `package-<nomor>` untuk foto masing-masing paket.
 
-## Keamanan yang diterapkan
-- Tidak ada formulir pendaftaran pada halaman admin.
-- Login memakai Supabase Auth.
-- Izin admin diperiksa lewat fungsi database `is_darul_haramain_admin()`.
-- Bucket `abdulrohmandarulharamain-images` hanya dapat dibaca publik.
-- INSERT, UPDATE, dan DELETE pada bucket dibatasi dengan RLS untuk admin.
-- Kunci publishable di frontend memang dirancang untuk publik; service_role/secret key tidak digunakan di website.
+Setelah unggah atau perubahan data berhasil, halaman utama membaca data dan gambar dari Supabase. Jika perubahan belum terlihat, muat ulang halaman.
+
+## 4. Pemesanan dan PDF
+Pengunjung memilih paket, mengisi jumlah Pax dan data pemesan, lalu membuat PDF ukuran A4. Website mengunduh PDF dan membuka WhatsApp dengan ringkasan pemesanan. Pengguna tetap perlu melampirkan PDF secara manual di WhatsApp karena tautan WhatsApp dari website tidak dapat menyertakan lampiran file secara otomatis.
+
+## 5. Catatan keamanan
+- Halaman admin tidak menyediakan pendaftaran akun publik.
+- Login dilakukan melalui endpoint Edge Function `admin-login`, lalu hak admin diperiksa dengan RPC `is_darul_haram_admin`.
+- Kunci publishable di frontend memang dirancang untuk digunakan pada aplikasi publik.
+- Jangan pernah memasukkan `service_role` atau secret key ke HTML, JavaScript, atau repository.
+- Akses tulis dan hapus data/gambar harus tetap dibatasi oleh kebijakan RLS dan pemeriksaan admin di sisi server/database.
