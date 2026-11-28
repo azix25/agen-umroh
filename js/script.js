@@ -412,7 +412,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     customerForm.className = "booking-customer-form";
     customerForm.hidden = true;
     const customerHeading = document.createElement("h4");
-    customerHeading.textContent = "Data Pemesan";
+    customerHeading.textContent = "Data Pemesanan";
     customerForm.append(customerHeading);
     const makeCustomerInput = (captionText, type, placeholder) => {
       const label = document.createElement("label");
