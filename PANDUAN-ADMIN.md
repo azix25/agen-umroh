@@ -1,4 +1,4 @@
-# Panduan Admin DARUL HARAMAIN
+# Panduan Admin ABDULROHMANDARULHARAMAIN
 
 Halaman admin: https://azix25.github.io/agen-umroh/admin.html
 
@@ -32,6 +32,6 @@ Format yang diterima: JPG, PNG, WEBP. Maksimal 10 MB per gambar.
 - Tidak ada formulir pendaftaran pada halaman admin.
 - Login memakai Supabase Auth.
 - Izin admin diperiksa lewat fungsi database `is_darul_haramain_admin()`.
-- Bucket `darul-haramain-images` hanya dapat dibaca publik.
+- Bucket `abdulrohmandarulharamain-images` hanya dapat dibaca publik.
 - INSERT, UPDATE, dan DELETE pada bucket dibatasi dengan RLS untuk admin.
 - Kunci publishable di frontend memang dirancang untuk publik; service_role/secret key tidak digunakan di website.
