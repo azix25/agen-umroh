@@ -23,18 +23,39 @@ async function renderPackages(){
  const host=$("package-editor");host.replaceChildren();$("add-package-button").disabled=true;status("package-status","Memuat paket…");
  const {data,error}=await client.from("package_details").select("package_no,package_name,trip_name,price,quad_price,triple_price,double_price,departure_date,duration_days,makkah_hotel,madinah_hotel,airline,airport,available_seats,package_description,albaik_included,full_equipment").order("package_no");
  if(error){status("package-status","Gagal memuat paket: "+error.message);return}packageRows=Array.isArray(data)?data:[];
- const modal=ensurePackageModal(),fields=[["Nama perjalanan","trip_name"],["Nama paket","package_name"],["Tanggal keberangkatan","departure_date"],["Lama perjalanan (hari)","duration_days"],["Hotel Makkah","makkah_hotel"],["Hotel Madinah","madinah_hotel"],["Maskapai","airline"],["Bandara keberangkatan","airport"],["Sisa kursi","available_seats"],["Keterangan paket","package_description"],["Harga lama / umum (Rp)","price"],["QUAD (juta / Rp)","quad_price"],["TRIPLE (juta / Rp)","triple_price"],["DOUBLE (juta / Rp)","double_price"],["Termasuk Free Albaik","albaik_included"],["Full perlengkapan","full_equipment"]];
+ const modal=ensurePackageModal(),hotelOptions={
+  makkah_hotel:["Swissôtel Makkah","Swissôtel Al Maqam Makkah","Pullman ZamZam Makkah","Makkah Clock Royal Tower (Fairmont)","Al Marwa Rayhaan by Rotana","Mövenpick Hotel & Residences Hajar Tower","Jabal Omar Hyatt Regency Makkah","Conrad Jabal Omar Makkah","Hilton Suites Jabal Omar Makkah","Makkah Hotel","Elaf Kinda Hotel","Anjum Hotel Makkah","Makarem Ajyad Makkah Hotel","Al Ghufran Safwah Hotel","Jabal Omar Marriott Hotel Makkah","DoubleTree by Hilton Jabal Omar Makkah","Sheraton Makkah Jabal Al Kaaba","voco Makkah","Al Kiswah Towers Hotel"],
+  madinah_hotel:["The Oberoi Madinah","Sofitel Shahd Al Madinah","Anwar Al Madinah Mövenpick","Madinah Hilton","Pullman ZamZam Madinah","Dar Al Taqwa Hotel","Shaza Al Madina","Dallah Taibah Hotel","Elaf Taiba Hotel","Makarem Burj Al Madinah","Millennium Al Aqeeq Hotel","Millennium Taiba Hotel","MADEN Hotel","Taiba Front Hotel","Al Mukhtara International","Golden Tulip Al Ansar","Saja Al Madinah","Zowar International"]
+},airlineOptions=["Saudia (Saudi Arabian Airlines)","Garuda Indonesia","Lion Air","Batik Air","Qatar Airways","Emirates","Etihad Airways","Oman Air","Turkish Airlines","Malaysia Airlines","Singapore Airlines"],fields=[["Nama perjalanan","trip_name"],["Nama paket","package_name"],["Tanggal keberangkatan","departure_date"],["Lama perjalanan (hari)","duration_days"],["Hotel Makkah","makkah_hotel"],["Hotel Madinah","madinah_hotel"],["Maskapai","airline"],["Bandara keberangkatan","airport"],["Sisa kursi","available_seats"],["Keterangan paket","package_description"],["Harga lama / umum (Rp)","price"],["QUAD (juta / Rp)","quad_price"],["TRIPLE (juta / Rp)","triple_price"],["DOUBLE (juta / Rp)","double_price"],["Termasuk Free Albaik","albaik_included"],["Full perlengkapan","full_equipment"]];
  const openEditor=item=>{
   const container=$("package-modal-fields");container.replaceChildren();$("package-modal-title").textContent="Edit Paket "+String(item.package_no).padStart(2,"0");const inputs={};
   fields.forEach(([title,key])=>{
    const label=document.createElement("label");label.className="package-modal-field";label.textContent=title;
-   const input=key==="package_description"?document.createElement("textarea"):document.createElement("input");
-   if(input.tagName==="INPUT")input.type=["price","duration_days","available_seats"].includes(key)?"number":key==="departure_date"?"date":["albaik_included","full_equipment"].includes(key)?"checkbox":"text";
-   const value=item[key];if(input.type==="checkbox")input.checked=!!value;else input.value=value??"";
-   if(["quad_price","triple_price","double_price"].includes(key))input.placeholder="Contoh: 35 jt";if(key==="package_name")input.required=true;
-   if(key==="price"){input.min="0";input.step="1000"}if(["duration_days","available_seats"].includes(key)){input.min="0";input.step="1"}
-   inputs[key]=input;label.append(input);container.append(label);
+   const isChoice=!!hotelOptions[key]||key==="airline";
+   const input=isChoice?document.createElement("select"):key==="package_description"?document.createElement("textarea"):document.createElement("input");
+   if(isChoice){
+    input.className="package-choice-select";
+    const options=hotelOptions[key]||(key==="airline"?airlineOptions:[]);
+    const placeholderOption=document.createElement("option");placeholderOption.value="";placeholderOption.textContent="Pilih "+title.toLowerCase();input.append(placeholderOption);
+    options.forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;input.append(option)});
+    const current=item[key]==null?"":String(item[key]);
+    if(current&&!options.includes(current)){const existing=document.createElement("option");existing.value=current;existing.textContent=current+" (data tersimpan)";input.append(existing)}
+    const other=document.createElement("option");other.value="__custom__";other.textContent="Lainnya — isi sendiri";input.append(other);
+    const custom=document.createElement("input");custom.type="text";custom.className="package-choice-custom";custom.placeholder="Ketik nama "+title.toLowerCase();custom.hidden=true;custom.value=current&&!options.includes(current)?current:"";
+    input.value=current||"";
+    input.addEventListener("change",()=>{custom.hidden=input.value!=="__custom__";if(input.value==="__custom__")custom.focus()});
+    if(current&&!options.includes(current)){input.value="__custom__";custom.hidden=false}
+    inputs[key]=input;inputs[key+"_custom"]=custom;label.append(input,custom);
+   }else{
+    if(input.tagName==="INPUT")input.type=["price","duration_days","available_seats"].includes(key)?"number":key==="departure_date"?"date":["albaik_included","full_equipment"].includes(key)?"checkbox":"text";
+    const value=item[key];if(input.type==="checkbox")input.checked=!!value;else input.value=value??"";
+    if(["quad_price","triple_price","double_price"].includes(key))input.placeholder="Contoh: 35 jt";if(key==="package_name")input.required=true;
+    if(key==="price"){input.min="0";input.step="1000"}if(["duration_days","available_seats"].includes(key)){input.min="0";input.step="1"}
+    inputs[key]=input;label.append(input);
+   }
+   container.append(label);
   });
+  const fieldValue=key=>{const input=inputs[key];if(inputs[key+"_custom"]&&!inputs[key+"_custom"].hidden)return inputs[key+"_custom"].value;return input?.value??"";};
   const save=modal.querySelector(".package-save"),reset=modal.querySelector(".package-reset"),del=modal.querySelector(".package-delete"),cancel=modal.querySelector(".package-cancel"),modalStatus=modal.querySelector(".package-modal-status");
   modalStatus.textContent="";modal.hidden=false;document.body.classList.add("package-modal-open");modal.querySelector(".package-modal-dialog").scrollTop=0;
   save.onclick=async()=>{
@@ -42,7 +63,7 @@ async function renderPackages(){
    if(price!==""&&(!Number.isFinite(Number(price))||Number(price)<0)){modalStatus.textContent="Harga harus angka nol atau lebih.";inputs.price.focus();return}
    const tierPrices={};for(const key of ["quad_price","triple_price","double_price"]){tierPrices[key]=inputs[key].value===""?null:inputs[key].value}
    save.disabled=true;modalStatus.textContent="Menyimpan perubahan…";
-   const {error}=await client.from("package_details").update({package_name:name,trip_name:inputs.trip_name.value.trim(),departure_date:inputs.departure_date.value||null,duration_days:inputs.duration_days.value===""?null:Number(inputs.duration_days.value),makkah_hotel:inputs.makkah_hotel.value.trim(),madinah_hotel:inputs.madinah_hotel.value.trim(),airline:inputs.airline.value.trim(),airport:inputs.airport.value.trim(),available_seats:inputs.available_seats.value===""?null:Number(inputs.available_seats.value),package_description:inputs.package_description.value.trim(),albaik_included:inputs.albaik_included.checked,full_equipment:inputs.full_equipment.checked,price:price===""?null:Number(price),...tierPrices,updated_at:new Date().toISOString()}).eq("package_no",item.package_no);
+   const {error}=await client.from("package_details").update({package_name:name,trip_name:inputs.trip_name.value.trim(),departure_date:inputs.departure_date.value||null,duration_days:inputs.duration_days.value===""?null:Number(inputs.duration_days.value),makkah_hotel:fieldValue("makkah_hotel").trim(),madinah_hotel:fieldValue("madinah_hotel").trim(),airline:fieldValue("airline").trim(),airport:inputs.airport.value.trim(),available_seats:inputs.available_seats.value===""?null:Number(inputs.available_seats.value),package_description:inputs.package_description.value.trim(),albaik_included:inputs.albaik_included.checked,full_equipment:inputs.full_equipment.checked,price:price===""?null:Number(price),...tierPrices,updated_at:new Date().toISOString()}).eq("package_no",item.package_no);
    save.disabled=false;if(error){modalStatus.textContent="Gagal menyimpan: "+error.message;return}modal._close();await renderPackages();status("package-status","Paket "+item.package_no+" berhasil disimpan.");
   };
   reset.onclick=async()=>{
