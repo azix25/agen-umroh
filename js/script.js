@@ -128,7 +128,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   grid.textContent = "Memuat paket perjalanan…";
   const { data, error } = await db
     .from("package_details")
-    .select("package_no, package_name, trip_name, price")
+    .select("package_no, package_name, trip_name, price, quad_price, triple_price, double_price")
     .order("package_no");
 
   if (error) {
@@ -177,13 +177,30 @@ document.addEventListener("DOMContentLoaded", async () => {
     title.textContent = item.package_name || "Nama Paket Perjalanan";
 
     const description = document.createElement("p");
-    const price = item.price === null || item.price === undefined
-      ? ""
-      : "Harga: " + new Intl.NumberFormat("id-ID", {
-          style: "currency", currency: "IDR", maximumFractionDigits: 0
-        }).format(item.price);
-    description.textContent = [item.trip_name, price].filter(Boolean).join(" · ")
-      || "Hubungi kami untuk informasi paket.";
+    description.textContent = item.trip_name || "Hubungi kami untuk informasi paket.";
+
+    const rates = document.createElement("div");
+    rates.className = "package-rates";
+    const rateItems = [["QUAD", item.quad_price], ["TRIPLE", item.triple_price], ["DOUBLE", item.double_price]];
+    const hasTierRates = rateItems.some(([, value]) => value !== null && value !== undefined && value !== "");
+    if (hasTierRates) {
+      rateItems.forEach(([label, value]) => {
+        if (value === null || value === undefined || value === "") return;
+        const rate = document.createElement("div");
+        rate.className = "package-rate";
+        const rateLabel = document.createElement("span");
+        rateLabel.textContent = label;
+        const rateValue = document.createElement("strong");
+        rateValue.textContent = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(value);
+        rate.append(rateLabel, rateValue);
+        rates.append(rate);
+      });
+    } else if (price) {
+      const legacyRate = document.createElement("div");
+      legacyRate.className = "package-rate package-rate-legacy";
+      legacyRate.textContent = price;
+      rates.append(legacyRate);
+    }
 
     const link = document.createElement("a");
     link.className = "player-link";
@@ -202,7 +219,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     arrow.setAttribute("aria-hidden", "true");
     link.append(linkText, arrow);
 
-    info.append(number, title, description, link);
+    info.append(number, title, description, rates, link);
     card.append(frame, info);
     grid.append(card);
   });
