@@ -188,9 +188,13 @@ body.lightbox-open{overflow:hidden}
 }
 .package-booking-panel[hidden]{display:none!important}
 .package-booking-panel{
-  display:grid;gap:12px;margin-top:14px;padding:18px 16px;
-  border:1px solid #d7d7d7;background:#fff;border-radius:4px;
+  position:fixed;z-index:10020;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(620px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow-y:auto;
+  display:grid;gap:12px;margin:0;padding:22px 18px;
+  border:1px solid #d7d7d7;background:#fff;border-radius:12px;
+  box-shadow:0 0 0 100vmax rgba(10,20,25,.62),0 18px 55px rgba(0,0,0,.28);
 }
+.booking-close{justify-self:end;position:sticky;top:0;z-index:1;min-height:38px;padding:7px 13px;border:1px solid #ddd;border-radius:6px;background:#f5f5f5;color:#333;font:600 13px "DM Sans",sans-serif;cursor:pointer}
 .package-booking-panel h4{margin:0 0 2px;color:#333;font-size:18px}
 .booking-field{display:grid;gap:7px;color:#333;font-size:14px}
 .booking-field strong{font-weight:700}
