@@ -171,3 +171,6 @@ body.lightbox-open{overflow:hidden}
  .package-details li{font-size:14px}
  .package-rate strong{font-size:10px}
 }
+
+.package-starting-price{display:block;color:#bd5548;font-size:clamp(20px,2.2vw,27px);font-weight:800;line-height:1.35;margin:0 0 14px}
+@media(max-width:480px){.package-starting-price{font-size:22px}}
