@@ -310,7 +310,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       option.value = value || "";
       option.textContent = displayValue || "Informasi belum diisi";
       select.append(option);
-      select.disabled = true;
       label.append(caption, select);
       return label;
     };
@@ -337,6 +336,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     ];
     const paxInputs = [];
     const moneyValue = (raw) => {
+      if (raw === null || raw === undefined || raw === "") return null;
       const amount = Number(raw);
       if (!Number.isFinite(amount) || amount < 0) return null;
       return amount >= 10000 && amount < 1000000 ? amount * 1000 : amount;
@@ -398,7 +398,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
     const orderButton = actionButton("Pesan Paket", "booking-order");
     orderButton.addEventListener("click", () => {
-      const selected = paxInputs.map(({ room, input }) => ({ name: room.name, count: Math.max(0, Math.floor(Number(input.value) || 0)) })).filter(entry => entry.count > 0);
+      const selected = paxInputs.map(({ room, input, amount }) => ({ name: room.name, count: Math.max(0, Math.floor(Number(input.value) || 0)), amount })).filter(entry => entry.count > 0);
       if (!selected.length) {
         total.textContent = "Silakan isi jumlah Pax terlebih dahulu.";
         return;
@@ -410,7 +410,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         "Bandara: " + airportText,
         "Keberangkatan: " + dateText,
         ...selected.map(entry => entry.name + ": " + entry.count + " Pax"),
-        "Total estimasi: " + moneyText(sum)
+        "Total estimasi: " + moneyText(sum),
+        ...(selected.some(entry => entry.amount === null) ? ["Catatan: Harga kamar yang belum tercantum akan dikonfirmasi admin."] : [])
       ].join("\n");
       window.open("https://wa.me/6281316635003?text=" + encodeURIComponent(message), "_blank", "noopener");
     });
