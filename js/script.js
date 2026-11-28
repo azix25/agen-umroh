@@ -422,14 +422,36 @@ document.addEventListener("DOMContentLoaded", async () => {
       orderButton.textContent = "Membuat PDF...";
       const loadPdfLibrary = async () => {
         if (window.jspdf?.jsPDF) return window.jspdf.jsPDF;
-        const loaded = await new Promise(resolve => {
-          const script = document.createElement("script");
-          script.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js";
-          script.onload = () => resolve(true);
-          script.onerror = () => resolve(false);
-          document.head.appendChild(script);
-        });
-        return loaded && window.jspdf?.jsPDF ? window.jspdf.jsPDF : null;
+
+        // Gunakan beberapa CDN agar PDF tetap bisa dibuat jika salah satu CDN diblokir/jaringan gagal.
+        const sources = [
+          "https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js",
+          "https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js",
+          "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"
+        ];
+        for (const src of sources) {
+          const loaded = await new Promise(resolve => {
+            const script = document.createElement("script");
+            const timeout = window.setTimeout(() => {
+              script.remove();
+              resolve(false);
+            }, 12000);
+            script.src = src;
+            script.async = true;
+            script.onload = () => {
+              window.clearTimeout(timeout);
+              resolve(Boolean(window.jspdf?.jsPDF));
+            };
+            script.onerror = () => {
+              window.clearTimeout(timeout);
+              script.remove();
+              resolve(false);
+            };
+            document.head.appendChild(script);
+          });
+          if (loaded && window.jspdf?.jsPDF) return window.jspdf.jsPDF;
+        }
+        return null;
       };
       const safeFilePart = value => String(value || "paket").normalize("NFKD")
         .replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 45) || "paket";
