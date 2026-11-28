@@ -1,34 +1,209 @@
-document.addEventListener("DOMContentLoaded",()=>{const menu=document.querySelector(".menu-toggle");const nav=document.querySelector(".nav");menu?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu?.setAttribute("aria-expanded","false");}));const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();const SUPABASE_URL="https://nqwqlhcwiwprsbcdadhy.supabase.co";const SUPABASE_KEY="sb_publishable_HSLy26SUHWwpow0smZrB2Q_sNchYRDx";const bucket="darul-haramain-images";document.querySelectorAll(".brand-mark").forEach(mark=>{const logo=mark.querySelector(".site-logo-image");if(!logo)return;logo.loading="eager";logo.decoding="async";logo.src=SUPABASE_URL+"/storage/v1/object/public/"+bucket+"/logo-main";logo.addEventListener("load",()=>mark.classList.add("has-logo"),{once:true});logo.addEventListener("error",()=>{mark.classList.remove("has-logo");logo.removeAttribute("src");},{once:true});});const scheduleImg=document.getElementById("schedule-preview");if(scheduleImg){scheduleImg.src=SUPABASE_URL+"/storage/v1/object/public/"+bucket+"/schedule-main";scheduleImg.addEventListener("error",()=>{scheduleImg.src="images/jadwal-placeholder.svg"},{once:true});}const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);if(db){db.from("package_details").select("package_no,package_name,trip_name,price").order("package_no").then(({data,error})=>{if(error){console.error("Gagal memuat paket:",error.message);return;}const grid=document.getElementById("dynamic-package-grid");if(!grid)return;grid.replaceChildren();(data||[]).forEach(item=>{const card=document.createElement("article");card.className="package-card";const frame=document.createElement("div");frame.className="package-image image-frame";const img=document.createElement("img");img.alt="Foto "+(item.package_name||"paket perjalanan");img.loading="lazy";img.decoding="async";img.src=SUPABASE_URL+"/storage/v1/object/public/"+bucket+"/package-"+item.package_no;img.addEventListener("error",()=>{img.src="images/paket-placeholder.svg"},{once:true});frame.append(img);const info=document.createElement("div");info.className="package-info";const no=document.createElement("span");no.className="package-number";no.textContent="PAKET "+String(item.package_no).padStart(2,"0");const title=document.createElement("h3");title.textContent=item.package_name||"Nama Paket Perjalanan";const desc=document.createElement("p");const price=item.price===null||item.price===undefined?"":"Harga: "+new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(item.price);desc.textContent=[item.trip_name,price].filter(Boolean).join(" · ")||"Hubungi kami untuk informasi paket.";const link=document.createElement("a");link.className="player-link";link.target="_blank";link.rel="noopener";const msg="Assalamualaikum, saya ingin bertanya tentang "+(item.package_name||"paket perjalanan")+(item.trip_name?" ("+item.trip_name+")":"")+(item.price==null?"":" dengan harga "+new Intl.NumberFormat("id-ID").format(item.price)+" rupiah");link.href="https://wa.me/6281316635003?text="+encodeURIComponent(msg);const linkText=document.createElement("span");linkText.textContent="Tanya Paket via WhatsApp";const arrow=document.createElement("span");arrow.textContent="↗";arrow.setAttribute("aria-hidden","true");link.append(linkText,arrow);info.append(no,title,desc,link);card.append(frame,info);grid.append(card);img.tabIndex=0;img.setAttribute("role","button");img.setAttribute("aria-label","Lihat gambar utuh: "+img.alt);img.addEventListener("click",()=>{lightboxImage.src=img.currentSrc||img.src;lightboxImage.alt=img.alt;lightboxCaption.textContent=img.alt;lightbox.hidden=false;document.body.classList.add("lightbox-open");lightbox.querySelector(".lightbox-close").focus()});img.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();img.click()}});});});});
+document.addEventListener("DOMContentLoaded", async () => {
+  const SUPABASE_URL = "https://nqwqlhcwiwprsbcdadhy.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_HSLy26SUHWwpow0smZrB2Q_sNchYRDx";
+  const BUCKET = "darul-haramain-images";
 
-/* Tampilan gambar utuh saat pengunjung mengetuk foto */
-const lightbox=document.createElement("div");
-lightbox.className="image-lightbox";
-lightbox.setAttribute("role","dialog");
-lightbox.setAttribute("aria-modal","true");
-lightbox.setAttribute("aria-label","Tampilan gambar penuh");
-lightbox.hidden=true;
-lightbox.innerHTML='<button class="lightbox-close" type="button" aria-label="Kembali">×</button><div class="lightbox-content"><img class="lightbox-image" alt=""><span class="lightbox-caption"></span></div><button class="lightbox-back" type="button">Kembali</button>';
-document.body.appendChild(lightbox);
-const lightboxImage=lightbox.querySelector(".lightbox-image");
-const lightboxCaption=lightbox.querySelector(".lightbox-caption");
-const closeLightbox=()=>{lightbox.hidden=true;document.body.classList.remove("lightbox-open");lightboxImage.removeAttribute("src");};
-lightbox.querySelectorAll(".lightbox-close,.lightbox-back").forEach(button=>button.addEventListener("click",closeLightbox));
-lightbox.addEventListener("click",event=>{if(event.target===lightbox)closeLightbox();});
-document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!lightbox.hidden)closeLightbox();});
-document.querySelectorAll(".image-frame img").forEach(img=>{
-  img.tabIndex=0;
-  img.setAttribute("role","button");
-  img.setAttribute("aria-label","Lihat gambar utuh: "+(img.alt||"foto"));
-  img.addEventListener("click",()=>{
-    if(!img.src)return;
-    lightboxImage.src=img.currentSrc||img.src;
-    lightboxImage.alt=img.alt||"Gambar";
-    lightboxCaption.textContent=img.alt||"";
-    lightbox.hidden=false;
+  const menu = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".nav");
+  menu?.addEventListener("click", () => {
+    const open = nav?.classList.toggle("open") ?? false;
+    menu.setAttribute("aria-expanded", String(open));
+  });
+  nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    nav.classList.remove("open");
+    menu?.setAttribute("aria-expanded", "false");
+  }));
+
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Siapkan lightbox lebih dahulu agar foto paket yang dimuat belakangan tetap bisa dibuka.
+  const lightbox = document.createElement("div");
+  lightbox.className = "image-lightbox";
+  lightbox.setAttribute("role", "dialog");
+  lightbox.setAttribute("aria-modal", "true");
+  lightbox.setAttribute("aria-label", "Tampilan gambar penuh");
+  lightbox.hidden = true;
+  lightbox.innerHTML = '<button class="lightbox-close" type="button" aria-label="Kembali">×</button><div class="lightbox-content"><img class="lightbox-image" alt=""><span class="lightbox-caption"></span></div><button class="lightbox-back" type="button">Kembali</button>';
+  document.body.appendChild(lightbox);
+  const lightboxImage = lightbox.querySelector(".lightbox-image");
+  const lightboxCaption = lightbox.querySelector(".lightbox-caption");
+  const closeLightbox = () => {
+    lightbox.hidden = true;
+    document.body.classList.remove("lightbox-open");
+    lightboxImage.removeAttribute("src");
+  };
+  lightbox.querySelectorAll(".lightbox-close, .lightbox-back").forEach((button) => button.addEventListener("click", closeLightbox));
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
+  });
+
+  // Delegasi event membuat foto dari Supabase yang muncul belakangan tetap dapat diklik.
+  const openImage = (img) => {
+    if (!img || !img.src || img.src.endsWith("paket-placeholder.svg")) return;
+    lightboxImage.src = img.currentSrc || img.src;
+    lightboxImage.alt = img.alt || "Gambar";
+    lightboxCaption.textContent = img.alt || "";
+    lightbox.hidden = false;
     document.body.classList.add("lightbox-open");
     lightbox.querySelector(".lightbox-close").focus();
+  };
+  document.addEventListener("click", (event) => {
+    const img = event.target.closest?.(".image-frame img");
+    if (img) openImage(img);
   });
-  img.addEventListener("keydown",event=>{
-    if(event.key==="Enter"||event.key===" "){event.preventDefault();img.click();}
+  document.addEventListener("keydown", (event) => {
+    const img = event.target.closest?.(".image-frame img");
+    if (img && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      openImage(img);
+    }
+  });
+
+  // Admin sudah memakai fallback CDN; halaman utama kini memakai fallback yang sama.
+  async function ensureSupabase() {
+    if (window.supabase?.createClient) return true;
+    const sources = [
+      "https://unpkg.com/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js",
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"
+    ];
+    for (const src of sources) {
+      const loaded = await new Promise((resolve) => {
+        const tag = document.createElement("script");
+        tag.src = src;
+        tag.onload = () => resolve(true);
+        tag.onerror = () => resolve(false);
+        document.head.appendChild(tag);
+      });
+      if (loaded && window.supabase?.createClient) return true;
+    }
+    return false;
+  }
+
+  const grid = document.getElementById("dynamic-package-grid");
+  const scheduleImg = document.getElementById("schedule-preview");
+  if (scheduleImg) {
+    scheduleImg.tabIndex = 0;
+    scheduleImg.setAttribute("role", "button");
+    scheduleImg.setAttribute("aria-label", "Lihat gambar jadwal dalam ukuran penuh");
+  }
+
+  const supabaseReady = await ensureSupabase();
+  if (!supabaseReady) {
+    console.error("Supabase JS tidak dapat dimuat dari CDN utama maupun cadangan.");
+    if (grid) grid.textContent = "Gambar dan informasi paket belum dapat dimuat. Silakan muat ulang halaman.";
+    return;
+  }
+
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const publicImageUrl = (path) => {
+    const { data } = db.storage.from(BUCKET).getPublicUrl(path);
+    return data.publicUrl + (data.publicUrl.includes("?") ? "&" : "?") + "v=" + Date.now();
+  };
+
+  document.querySelectorAll(".brand-mark").forEach((mark) => {
+    const logo = mark.querySelector(".site-logo-image");
+    if (!logo) return;
+    logo.loading = "eager";
+    logo.decoding = "async";
+    logo.src = publicImageUrl("logo-main");
+    logo.addEventListener("load", () => mark.classList.add("has-logo"), { once: true });
+    logo.addEventListener("error", () => {
+      mark.classList.remove("has-logo");
+      logo.removeAttribute("src");
+    }, { once: true });
+  });
+
+  if (scheduleImg) {
+    scheduleImg.src = publicImageUrl("schedule-main");
+    scheduleImg.addEventListener("error", () => {
+      scheduleImg.src = "images/jadwal-placeholder.svg";
+    }, { once: true });
+  }
+
+  if (!grid) return;
+  grid.textContent = "Memuat paket perjalanan…";
+  const { data, error } = await db
+    .from("package_details")
+    .select("package_no, package_name, trip_name, price")
+    .order("package_no");
+
+  if (error) {
+    console.error("Gagal memuat paket dari Supabase:", error.message);
+    grid.textContent = "Informasi paket belum dapat dimuat. Silakan coba beberapa saat lagi.";
+    return;
+  }
+
+  grid.replaceChildren();
+  if (!Array.isArray(data) || data.length === 0) {
+    grid.textContent = "Belum ada paket perjalanan yang tersedia.";
+    return;
+  }
+
+  data.forEach((item) => {
+    const card = document.createElement("article");
+    card.className = "package-card";
+
+    const frame = document.createElement("div");
+    frame.className = "package-image image-frame";
+
+    const img = document.createElement("img");
+    img.alt = "Foto " + (item.package_name || "paket perjalanan");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", "Lihat gambar utuh: " + img.alt);
+    img.src = publicImageUrl("package-" + item.package_no);
+    img.addEventListener("error", () => {
+      img.onerror = null;
+      img.src = "images/paket-placeholder.svg";
+      img.removeAttribute("role");
+      img.removeAttribute("tabindex");
+    }, { once: true });
+    frame.append(img);
+
+    const info = document.createElement("div");
+    info.className = "package-info";
+
+    const number = document.createElement("span");
+    number.className = "package-number";
+    number.textContent = "PAKET " + String(item.package_no).padStart(2, "0");
+
+    const title = document.createElement("h3");
+    title.textContent = item.package_name || "Nama Paket Perjalanan";
+
+    const description = document.createElement("p");
+    const price = item.price === null || item.price === undefined
+      ? ""
+      : "Harga: " + new Intl.NumberFormat("id-ID", {
+          style: "currency", currency: "IDR", maximumFractionDigits: 0
+        }).format(item.price);
+    description.textContent = [item.trip_name, price].filter(Boolean).join(" · ")
+      || "Hubungi kami untuk informasi paket.";
+
+    const link = document.createElement("a");
+    link.className = "player-link";
+    link.target = "_blank";
+    link.rel = "noopener";
+    const message = "Assalamualaikum, saya ingin bertanya tentang "
+      + (item.package_name || "paket perjalanan")
+      + (item.trip_name ? " (" + item.trip_name + ")" : "")
+      + (item.price == null ? "" : " dengan harga " + new Intl.NumberFormat("id-ID").format(item.price) + " rupiah");
+    link.href = "https://wa.me/6281316635003?text=" + encodeURIComponent(message);
+
+    const linkText = document.createElement("span");
+    linkText.textContent = "Tanya Paket via WhatsApp";
+    const arrow = document.createElement("span");
+    arrow.textContent = "↗";
+    arrow.setAttribute("aria-hidden", "true");
+    link.append(linkText, arrow);
+
+    info.append(number, title, description, link);
+    card.append(frame, info);
+    grid.append(card);
   });
 });
