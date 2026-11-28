@@ -50,13 +50,8 @@ async function renderPackages(){
     if(input.tagName==="INPUT")input.type=["price","duration_days","available_seats"].includes(key)?"number":key==="departure_date"?"date":["albaik_included","full_equipment"].includes(key)?"checkbox":"text";
     const value=item[key];if(input.type==="checkbox")input.checked=!!value;else input.value=value??"";
     if(["quad_price","triple_price","double_price"].includes(key)){
-     input.placeholder="Contoh: 15.000.000";input.inputMode="decimal";input.autocomplete="off";
-     const priceRow=document.createElement("div");priceRow.className="package-price-input-row";priceRow.style.cssText="display:flex;align-items:stretch;gap:8px;width:100%;";
-     input.style.cssText+=";flex:1 1 auto;min-width:0;width:0;";
-     const dotButton=document.createElement("button");dotButton.type="button";dotButton.textContent=".";dotButton.setAttribute("aria-label","Masukkan titik pemisah ribuan");dotButton.title="Masukkan titik (.)";
-     dotButton.style.cssText="display:inline-flex;flex:0 0 48px;align-items:center;justify-content:center;width:48px;min-width:48px;height:auto;min-height:48px;margin:0;padding:0;border:1px solid #c9ad72;border-radius:8px;background:#f5ead2;color:#493719;font-size:22px;font-weight:700;cursor:pointer;";
-     dotButton.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();const start=typeof input.selectionStart==="number"?input.selectionStart:input.value.length;const end=typeof input.selectionEnd==="number"?input.selectionEnd:start;input.value=input.value.slice(0,start)+"."+input.value.slice(end);const caret=start+1;input.focus();try{input.setSelectionRange(caret,caret)}catch{}input.dispatchEvent(new Event("input",{bubbles:true}));});
-     priceRow.append(input,dotButton);label.append(priceRow);
+     input.placeholder="Contoh: 15.000.000";input.inputMode="text";input.autocomplete="off";
+     input.style.cssText+=";display:block;width:100%;min-width:0;box-sizing:border-box;";label.append(input);
     }if(key==="package_name")input.required=true;
     if(key==="price"){input.min="0";input.step="1000"}if(["duration_days","available_seats"].includes(key)){input.min="0";input.step="1"}
     inputs[key]=input;if(!["quad_price","triple_price","double_price"].includes(key))label.append(input);
