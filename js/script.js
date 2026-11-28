@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const publicImageUrl = (path) => {
     const { data } = db.storage.from(BUCKET).getPublicUrl(path);
-    return data.publicUrl + (data.publicUrl.includes("?") ? "&" : "?") + "v=" + Date.now();
+    return data.publicUrl;
   };
 
   document.querySelectorAll(".brand-mark").forEach((mark) => {
