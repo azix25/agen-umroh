@@ -127,6 +127,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const formatPackagePrice = (value) => {
     const amount = Number(value);
     if (!Number.isFinite(amount)) return "Hubungi Kami";
+    if (amount === 0) return "0 jt";
     // Data lama kadang tersimpan dalam satuan ribuan rupiah (contoh 31500 = 31,5 jt).
     // Data baru yang tersimpan sebagai rupiah penuh (contoh 31500000) tetap didukung.
     if (amount >= 1000000) {
