@@ -139,7 +139,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       const formatted = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 }).format(millions);
       return formatted + " jt";
     }
-    return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(amount);
+    // Semua harga paket ditampilkan tanpa simbol atau kata mata uang.
+    return new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 }).format(amount);
   };
 
   if (!grid) return;
@@ -237,7 +238,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const message = "Assalamualaikum, saya ingin bertanya tentang "
       + (item.package_name || "paket perjalanan")
       + (item.trip_name ? " (" + item.trip_name + ")" : "")
-      + (item.price == null ? "" : " dengan harga " + new Intl.NumberFormat("id-ID").format(item.price) + " rupiah");
+      + (item.price == null ? "" : " dengan harga " + formatPackagePrice(item.price));
     link.href = "https://wa.me/6281316635003?text=" + encodeURIComponent(message);
 
     const linkText = document.createElement("span");
