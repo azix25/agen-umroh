@@ -396,8 +396,50 @@ document.addEventListener("DOMContentLoaded", async () => {
       button.textContent = text;
       return button;
     };
+    const customerForm = document.createElement("section");
+    customerForm.className = "booking-customer-form";
+    customerForm.hidden = true;
+    const customerHeading = document.createElement("h4");
+    customerHeading.textContent = "Data Pemesan";
+    customerForm.append(customerHeading);
+    const makeCustomerInput = (captionText, type, placeholder) => {
+      const label = document.createElement("label");
+      label.className = "booking-field";
+      const caption = document.createElement("strong");
+      caption.textContent = captionText;
+      const field = type === "textarea" ? document.createElement("textarea") : document.createElement("input");
+      if (type !== "textarea") field.type = type;
+      field.placeholder = placeholder;
+      field.required = true;
+      field.autocomplete = type === "tel" ? "tel" : (captionText === "Nama Lengkap" ? "name" : "street-address");
+      label.append(caption, field);
+      customerForm.append(label);
+      return field;
+    };
+    const customerName = makeCustomerInput("Nama Lengkap", "text", "Masukkan nama sesuai identitas");
+    const customerPhone = makeCustomerInput("Nomor Telepon / WhatsApp", "tel", "Contoh: 081234567890");
+    const customerAddress = makeCustomerInput("Alamat Lengkap", "textarea", "Masukkan alamat domisili");
     const orderButton = actionButton("Pesan Paket", "booking-order");
+    let customerFormShown = false;
     orderButton.addEventListener("click", async () => {
+      if (!customerFormShown) {
+        customerForm.hidden = false;
+        customerFormShown = true;
+        orderButton.textContent = "Buat PDF & Kirim ke WhatsApp";
+        customerName.focus();
+        customerForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+      const customer = {
+        name: customerName.value.trim(),
+        phone: customerPhone.value.trim(),
+        address: customerAddress.value.trim()
+      };
+      if (!customer.name || !customer.phone || !customer.address) {
+        total.textContent = "Lengkapi nama, nomor telepon, dan alamat terlebih dahulu.";
+        (!customer.name ? customerName : !customer.phone ? customerPhone : customerAddress).focus();
+        return;
+      }
       const selected = paxInputs.map(({ room, input, amount }) => ({
         name: room.name,
         count: Math.max(0, Math.floor(Number(input.value) || 0)),
@@ -410,6 +452,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       const sum = updateTotal();
       const message = [
         "Assalamualaikum, saya ingin memesan paket " + (item.package_name || "Umrah"),
+        "Nama: " + customer.name,
+        "Nomor Telepon: " + customer.phone,
+        "Alamat: " + customer.address,
         "Program: " + durationText,
         "Bandara: " + airportText,
         "Keberangkatan: " + dateText,
@@ -496,6 +541,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         doc.setDrawColor(201, 166, 107);
         doc.line(margin, y, pageWidth - margin, y);
         y += 9;
+        addLine("Nama pemesan", customer.name);
+        addLine("Nomor telepon", customer.phone);
+        addLine("Alamat", customer.address);
         addLine("Program", durationText);
         addLine("Tanggal keberangkatan", dateText);
         addLine("Bandara", airportText);
@@ -564,7 +612,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
       } finally {
         orderButton.disabled = false;
-        orderButton.textContent = "Pesan Paket";
+        orderButton.textContent = customerFormShown ? "Buat PDF & Kirim ke WhatsApp" : "Pesan Paket";
       }
     });
     const consultButton = actionButton("Konsultasi Paket", "booking-consult");
@@ -585,7 +633,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       brochure.document.close();
       brochure.focus();
     });
-    detailPanel.append(orderButton, consultButton, brochureButton);
+    detailPanel.append(customerForm, orderButton, consultButton, brochureButton);
 
     link.addEventListener("click", () => {
       const willOpen = detailPanel.hidden;
