@@ -47,9 +47,9 @@ async function renderPackages(){
     if(current&&!options.includes(current)){input.value="__custom__";custom.hidden=false}
     inputs[key]=input;inputs[key+"_custom"]=custom;label.append(input,custom);
    }else{
-    if(input.tagName==="INPUT")input.type=["price","duration_days","available_seats"].includes(key)?"number":key==="departure_date"?"date":["albaik_included","full_equipment"].includes(key)?"checkbox":"text";
-    const value=item[key];if(input.type==="checkbox")input.checked=!!value;else input.value=value??"";
-    if(["quad_price","triple_price","double_price"].includes(key))input.placeholder="Contoh: 35 jt";if(key==="package_name")input.required=true;
+    if(input.tagName==="INPUT")input.type=["price","duration_days","available_seats","quad_price","triple_price","double_price"].includes(key)?"number":key==="departure_date"?"date":["albaik_included","full_equipment"].includes(key)?"checkbox":"text";
+    const value=item[key];if(input.type==="checkbox")input.checked=!!value;else if(["quad_price","triple_price","double_price"].includes(key)){const raw=String(value??"").trim();const juta=raw.match(/^([0-9]+(?:[.,][0-9]+)?)\\s*(?:jt|juta)$/i);input.value=juta?juta[1].replace(",","."):raw.replace(/[^0-9.]/g,"")}else input.value=value??"";
+    if(["quad_price","triple_price","double_price"].includes(key)){input.placeholder="Masukkan angka saja";input.min="0";input.step="any";input.inputMode="decimal"}if(key==="package_name")input.required=true;
     if(key==="price"){input.min="0";input.step="1000"}if(["duration_days","available_seats"].includes(key)){input.min="0";input.step="1"}
     inputs[key]=input;label.append(input);
    }
@@ -61,7 +61,7 @@ async function renderPackages(){
   save.onclick=async()=>{
    const name=inputs.package_name.value.trim(),price=inputs.price.value.trim();if(!name){modalStatus.textContent="Nama paket wajib diisi.";inputs.package_name.focus();return}
    if(price!==""&&(!Number.isFinite(Number(price))||Number(price)<0)){modalStatus.textContent="Harga harus angka nol atau lebih.";inputs.price.focus();return}
-   const tierPrices={};for(const key of ["quad_price","triple_price","double_price"]){tierPrices[key]=inputs[key].value===""?null:inputs[key].value}
+   const tierPrices={};for(const key of ["quad_price","triple_price","double_price"]){const raw=inputs[key].value.trim();if(raw!==""&&(!Number.isFinite(Number(raw))||Number(raw)<0)){modalStatus.textContent="Harga QUAD, TRIPLE, dan DOUBLE harus berupa angka nol atau lebih.";inputs[key].focus();return}tierPrices[key]=raw===""?null:Number(raw)}
    save.disabled=true;modalStatus.textContent="Menyimpan perubahan…";
    const {error}=await client.from("package_details").update({package_name:name,trip_name:inputs.trip_name.value.trim(),departure_date:inputs.departure_date.value||null,duration_days:inputs.duration_days.value===""?null:Number(inputs.duration_days.value),makkah_hotel:fieldValue("makkah_hotel").trim(),madinah_hotel:fieldValue("madinah_hotel").trim(),airline:fieldValue("airline").trim(),airport:inputs.airport.value.trim(),available_seats:inputs.available_seats.value===""?null:Number(inputs.available_seats.value),package_description:inputs.package_description.value.trim(),albaik_included:inputs.albaik_included.checked,full_equipment:inputs.full_equipment.checked,price:price===""?null:Number(price),...tierPrices,updated_at:new Date().toISOString()}).eq("package_no",item.package_no);
    save.disabled=false;if(error){modalStatus.textContent="Gagal menyimpan: "+error.message;return}modal._close();await renderPackages();status("package-status","Paket "+item.package_no+" berhasil disimpan.");
