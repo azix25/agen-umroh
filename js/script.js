@@ -511,25 +511,27 @@ document.addEventListener("DOMContentLoaded", async () => {
         addLine("", "Dibuat: " + new Date().toLocaleString("id-ID"), { size: 8, after: 0 });
         const filename = "Pemesanan-" + safeFilePart(item.package_name) + ".pdf";
         const blob = doc.output("blob");
-        const pdfFile = new File([blob], filename, { type: "application/pdf" });
-        if (navigator.share && navigator.canShare?.({ files: [pdfFile] })) {
-          await navigator.share({
-            files: [pdfFile],
-            title: "Pemesanan " + (item.package_name || "Paket Umroh"),
-            text: message + "\nPDF rincian pemesanan terlampir."
-          });
-          total.textContent = "PDF siap dibagikan. Pilih WhatsApp untuk mengirim ke admin.";
-        } else {
-          const url = URL.createObjectURL(blob);
-          const download = document.createElement("a");
-          download.href = url;
-          download.download = filename;
-          document.body.append(download);
-          download.click();
-          download.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 60000);
-          window.open("https://wa.me/6281316635003?text=" + encodeURIComponent(message + "\nPDF rincian pemesanan sudah diunduh. Mohon lampirkan PDF tersebut."), "_blank", "noopener");
-          total.textContent = "PDF diunduh. Lampirkan file PDF tersebut di WhatsApp sebelum mengirim.";
+        if (!(blob instanceof Blob) || blob.size < 100) {
+          throw new Error("PDF kosong atau gagal dibuat. Silakan coba lagi.");
+        }
+        const url = URL.createObjectURL(blob);
+        const download = document.createElement("a");
+        download.href = url;
+        download.download = filename;
+        download.style.display = "none";
+        document.body.append(download);
+        download.click();
+        download.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 120000);
+        total.textContent = "PDF berhasil dibuat dan sedang diunduh. WhatsApp akan dibuka untuk mengirim pesanan.";
+
+        // Buka WhatsApp dengan rincian; lampiran PDF dipilih pengguna dari file unduhan.
+        const whatsappUrl = "https://wa.me/6281316635003?text=" + encodeURIComponent(
+          message + "\\nPDF rincian pemesanan telah diunduh. Saya akan melampirkannya."
+        );
+        const whatsappWindow = window.open(whatsappUrl, "_blank", "noopener");
+        if (!whatsappWindow) {
+          total.textContent = "PDF sudah diunduh. Pop-up WhatsApp diblokir; buka WhatsApp dan lampirkan PDF tersebut.";
         }
       } catch (error) {
         if (error?.name === "AbortError") {
