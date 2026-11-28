@@ -77,3 +77,31 @@
  .schedule-image.image-frame{height:auto!important;min-height:0!important;aspect-ratio:16/9}
 }
 @media(max-width:480px){.schedule-image.image-frame{aspect-ratio:4/3}}
+
+
+/* Tombol ajakan dibuat jelas agar pengunjung tahu dapat diklik */
+.player-link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  width:100%;
+  margin-top:18px;
+  padding:13px 16px;
+  border:1px solid #c9a66b;
+  border-radius:3px;
+  background:#c9a66b;
+  color:#172f38;
+  font-size:12px;
+  font-weight:700;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.player-link:hover,.player-link:focus-visible{
+  background:#102b36;
+  border-color:#102b36;
+  color:#fff;
+  transform:translateY(-1px);
+  outline:2px solid #c9a66b;
+  outline-offset:2px;
+}
+.image-hint{display:none!important}
