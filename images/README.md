@@ -1,7 +1,14 @@
 # Folder images
 
-Simpan aset gambar tetap untuk website DARUL HARAMAIN di folder ini.
-- `jadwal-placeholder.svg`: ilustrasi pengganti jadwal sebelum gambar diunggah.
-- `paket-placeholder.svg`: ilustrasi pengganti foto paket sebelum gambar diunggah.
+Folder ini menyimpan aset gambar statis pengganti (placeholder) yang digunakan ketika gambar belum tersedia:
+- `jadwal-placeholder.svg`: pengganti gambar jadwal.
+- `logo-placeholder.svg`: pengganti logo.
+- `paket-placeholder.svg`: pengganti foto paket.
 
-Gambar yang dipilih melalui tombol unggah di halaman web saat ini hanya tampil sebagai pratinjau di browser/perangkat yang digunakan. Untuk menyimpan permanen di website, unggah file gambar ke folder ini lalu gunakan nama file tersebut pada HTML.
+Gambar yang diunggah melalui halaman admin tidak disimpan di folder GitHub ini. Gambar disimpan di Supabase Storage pada bucket `darul-haramain-images`, lalu dibaca oleh website secara langsung.
+
+Untuk mengganti gambar website, gunakan halaman admin:
+- `admin.html` untuk logo, jadwal, dan foto paket.
+- `admin-perjalanan.html` untuk data dan rincian paket perjalanan.
+
+Jangan menghapus file placeholder kecuali seluruh referensi fallback pada website sudah diperbarui.
