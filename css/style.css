@@ -22,3 +22,37 @@
  .schedule-image{aspect-ratio:4/3}
  .package-image{height:auto;min-height:0;aspect-ratio:4/3}
 }
+
+
+/* Final override: foto benar-benar menutup seluruh area kotak */
+.schedule-image,
+.package-image{
+  position:relative;
+  display:block;
+  width:100%;
+  min-height:0 !important;
+  height:auto;
+  padding:0 !important;
+  overflow:hidden;
+  background:#e9ece8;
+}
+.schedule-image{aspect-ratio:16/9}
+.package-image{aspect-ratio:4/3}
+.schedule-image img,
+.package-image img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  max-width:none;
+  object-fit:cover !important;
+  object-position:center center;
+  padding:0 !important;
+  margin:0 !important;
+}
+@media(max-width:480px){
+  .schedule-image{aspect-ratio:4/3}
+  .package-image{aspect-ratio:4/3}
+}
