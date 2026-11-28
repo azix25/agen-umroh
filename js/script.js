@@ -292,7 +292,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     const priceHeading = document.createElement("p");
     priceHeading.className = "package-price-heading";
     priceHeading.textContent = "Harga mulai :";
-    info.append(number, title, description, details, seats, priceHeading, rates, inclusions, link);
+    const startingPrice = document.createElement("strong");
+    startingPrice.className = "package-starting-price";
+    const validPrices = rateItems.map(([, value]) => Number(value)).filter(value => Number.isFinite(value) && value > 0);
+    const legacyPrice = Number(item.price);
+    const lowestPrice = validPrices.length ? Math.min(...validPrices) : (Number.isFinite(legacyPrice) && legacyPrice > 0 ? legacyPrice : null);
+    startingPrice.textContent = lowestPrice === null ? "Hubungi Kami" : "IDR " + new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(lowestPrice);
+    info.append(number, title, description, details, seats, priceHeading, startingPrice, rates, inclusions, link);
     card.append(frame, info);
     grid.append(card);
   });
