@@ -124,3 +124,36 @@ body.lightbox-open{overflow:hidden}
 .lightbox-back{border:1px solid #c9a66b;background:#c9a66b;color:#172f38;padding:12px 28px;font:700 13px "DM Sans",sans-serif;border-radius:3px;cursor:pointer}
 .lightbox-back:hover,.lightbox-back:focus-visible{background:#fff;border-color:#fff;outline:2px solid #c9a66b;outline-offset:2px}
 @media(max-width:600px){.image-lightbox{padding:58px 12px 18px}.lightbox-image{max-height:calc(100vh - 145px)}}
+
+
+/* Tampilkan keseluruhan foto di kotak jadwal dan paket tanpa pemotongan */
+.schedule-image.image-frame,
+.package-image.image-frame{
+  background:#eef0ed!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.schedule-image.image-frame img,
+.package-image.image-frame img{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+}
+.schedule-image.image-frame{height:100%!important;min-height:330px!important}
+.package-image.image-frame{aspect-ratio:4/3;height:auto!important}
+@media(max-width:800px){
+ .schedule-image.image-frame{height:auto!important;min-height:0!important;aspect-ratio:16/9}
+}
+@media(max-width:480px){
+ .schedule-image.image-frame{aspect-ratio:4/3}
+ .package-image.image-frame{aspect-ratio:4/3}
+}
