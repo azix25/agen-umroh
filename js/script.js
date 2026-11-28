@@ -481,6 +481,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         ...(selected.some(entry => entry.amount === null) ? ["Catatan: Harga kamar yang belum tercantum akan dikonfirmasi admin."] : [])
       ].join("\n");
 
+      // Buka tab WhatsApp ketika klik masih langsung dari pengguna agar tidak diblokir setelah await.
+      let whatsappWindow = null;
+      try {
+        whatsappWindow = window.open("about:blank", "_blank");
+        if (whatsappWindow) {
+          whatsappWindow.document.write("<!doctype html><html><meta charset='utf-8'><title>Menyiapkan pesanan</title><body style='font:16px Arial;padding:24px'>Menyiapkan WhatsApp…</body></html>");
+          whatsappWindow.document.close();
+        }
+      } catch (popupError) {
+        console.warn("Tab WhatsApp tidak dapat disiapkan:", popupError);
+      }
+
       orderButton.disabled = true;
       orderButton.textContent = "Membuat PDF...";
       const loadPdfLibrary = async () => {
@@ -610,18 +622,30 @@ document.addEventListener("DOMContentLoaded", async () => {
         document.body.append(download);
         download.click();
         download.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 120000);
-        total.textContent = "PDF berhasil dibuat dan sedang diunduh. WhatsApp akan dibuka untuk mengirim pesanan.";
+        // Beri browser mobile waktu memulai unduhan sebelum URL dicabut.
+        setTimeout(() => URL.revokeObjectURL(url), 5 * 60 * 1000);
 
-        // Buka WhatsApp dengan rincian; lampiran PDF dipilih pengguna dari file unduhan.
+        // WhatsApp hanya menerima teks dari tautan web; PDF harus dilampirkan pengguna.
         const whatsappUrl = "https://wa.me/6281316635003?text=" + encodeURIComponent(
-          message + "\nPDF rincian pemesanan telah diunduh. Saya akan melampirkannya."
+          message + "\nPDF rincian pemesanan sudah diunduh dan akan saya lampirkan."
         );
-        const whatsappWindow = window.open(whatsappUrl, "_blank");
-        if (!whatsappWindow) {
-          total.textContent = "PDF sudah diunduh. Pop-up WhatsApp diblokir; buka WhatsApp dan lampirkan PDF tersebut.";
+        if (whatsappWindow && !whatsappWindow.closed) {
+          whatsappWindow.location.replace(whatsappUrl);
+          total.textContent = "PDF sedang diunduh. WhatsApp dibuka dengan rincian pesanan; lampirkan PDF dari folder Unduhan.";
+        } else {
+          total.textContent = "PDF sudah dibuat. Pop-up WhatsApp diblokir. ";
+          const waLink = document.createElement("a");
+          waLink.href = whatsappUrl;
+          waLink.target = "_blank";
+          waLink.rel = "noopener";
+          waLink.textContent = "Ketuk di sini untuk membuka WhatsApp";
+          waLink.style.display = "inline-block";
+          waLink.style.marginLeft = "6px";
+          waLink.style.fontWeight = "700";
+          total.append(waLink);
         }
       } catch (error) {
+        if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
         if (error?.name === "AbortError") {
           total.textContent = "Proses dibatalkan. Jika PDF belum terunduh, tekan Pesan Paket kembali.";
         } else {
