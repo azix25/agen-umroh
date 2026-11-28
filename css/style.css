@@ -157,3 +157,30 @@ body.lightbox-open{overflow:hidden}
  .schedule-image.image-frame{aspect-ratio:4/3}
  .package-image.image-frame{aspect-ratio:4/3}
 }
+
+
+/* Foto mengikuti lebar kolom dan tinggi mengikuti rasio asli gambar */
+.schedule-image.image-frame,
+.package-image.image-frame{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+  overflow:hidden;
+  background:#eef0ed!important;
+}
+.schedule-image.image-frame img,
+.package-image.image-frame img{
+  position:static!important;
+  inset:auto!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:none!important;
+  object-fit:initial!important;
+  object-position:center!important;
+}
