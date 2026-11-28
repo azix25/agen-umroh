@@ -49,9 +49,15 @@ async function renderPackages(){
    }else{
     if(input.tagName==="INPUT")input.type=["price","duration_days","available_seats"].includes(key)?"number":key==="departure_date"?"date":["albaik_included","full_equipment"].includes(key)?"checkbox":"text";
     const value=item[key];if(input.type==="checkbox")input.checked=!!value;else input.value=value??"";
-    if(["quad_price","triple_price","double_price"].includes(key)){input.placeholder="Contoh: 15.000.000";input.inputMode="decimal";input.autocomplete="off"}if(key==="package_name")input.required=true;
+    if(["quad_price","triple_price","double_price"].includes(key)){
+     input.placeholder="Contoh: 15.000.000";input.inputMode="decimal";input.autocomplete="off";
+     const dotButton=document.createElement("button");dotButton.type="button";dotButton.textContent=".";dotButton.setAttribute("aria-label","Masukkan titik pemisah ribuan");dotButton.title="Masukkan titik (.)";
+     dotButton.style.cssText="display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;margin-left:6px;border:1px solid #c9ad72;border-radius:8px;background:#f5ead2;color:#493719;font-size:22px;font-weight:700;cursor:pointer;vertical-align:middle";
+     dotButton.addEventListener("click",()=>{const start=input.selectionStart??input.value.length,end=input.selectionEnd??start;input.setRangeText(".",start,end,"end");input.focus();input.dispatchEvent(new Event("input",{bubbles:true}))});
+     label.append(input,dotButton);
+    }if(key==="package_name")input.required=true;
     if(key==="price"){input.min="0";input.step="1000"}if(["duration_days","available_seats"].includes(key)){input.min="0";input.step="1"}
-    inputs[key]=input;label.append(input);
+    inputs[key]=input;if(!["quad_price","triple_price","double_price"].includes(key))label.append(input);
    }
    container.append(label);
   });
