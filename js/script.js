@@ -644,6 +644,14 @@ document.addEventListener("DOMContentLoaded", async () => {
           waLink.style.fontWeight = "700";
           total.append(waLink);
         }
+        const pdfLink = document.createElement("a");
+        pdfLink.href = url;
+        pdfLink.download = filename;
+        pdfLink.textContent = "Unduh PDF jika belum terunduh";
+        pdfLink.style.display = "inline-block";
+        pdfLink.style.marginLeft = "8px";
+        pdfLink.style.fontWeight = "700";
+        total.append(pdfLink);
       } catch (error) {
         if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
         if (error?.name === "AbortError") {
