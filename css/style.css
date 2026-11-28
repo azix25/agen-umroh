@@ -126,54 +126,23 @@ body.lightbox-open{overflow:hidden}
 @media(max-width:600px){.image-lightbox{padding:58px 12px 18px}.lightbox-image{max-height:calc(100vh - 145px)}}
 
 
-/* Tampilkan keseluruhan foto di kotak jadwal dan paket tanpa pemotongan */
-.schedule-image.image-frame,
-.package-image.image-frame{
-  background:#eef0ed!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-}
-.schedule-image.image-frame img,
-.package-image.image-frame img{
-  position:relative!important;
-  inset:auto!important;
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  min-width:0!important;
-  min-height:0!important;
-  max-width:100%!important;
-  max-height:100%!important;
-  object-fit:contain!important;
-  object-position:center center!important;
-}
-.schedule-image.image-frame{height:100%!important;min-height:330px!important}
-.package-image.image-frame{aspect-ratio:4/3;height:auto!important}
-@media(max-width:800px){
- .schedule-image.image-frame{height:auto!important;min-height:0!important;aspect-ratio:16/9}
-}
-@media(max-width:480px){
- .schedule-image.image-frame{aspect-ratio:4/3}
- .package-image.image-frame{aspect-ratio:4/3}
-}
-
-
-/* Foto mengikuti lebar kolom dan tinggi mengikuti rasio asli gambar */
+/* Foto menentukan tinggi bidangnya: proporsi asli dipertahankan, tanpa crop atau tumpang tindih */
+.schedule-card{min-height:0!important;align-items:start}
 .schedule-image.image-frame,
 .package-image.image-frame{
   display:block!important;
+  align-self:start;
   width:100%!important;
   height:auto!important;
   min-height:0!important;
   aspect-ratio:auto!important;
-  overflow:hidden;
+  padding:0!important;
+  overflow:hidden!important;
   background:#eef0ed!important;
 }
 .schedule-image.image-frame img,
 .package-image.image-frame img{
   position:static!important;
-  inset:auto!important;
   display:block!important;
   width:100%!important;
   height:auto!important;
@@ -183,47 +152,6 @@ body.lightbox-open{overflow:hidden}
   max-height:none!important;
   object-fit:initial!important;
   object-position:center!important;
-}
-
-
-/* Kolom tetap, seluruh foto masuk di dalam kolom tanpa tertimpa */
-.schedule-image.image-frame,
-.package-image.image-frame{
-  position:relative!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:100%!important;
-  height:auto!important;
-  min-width:0!important;
-  min-height:0!important;
-  overflow:hidden!important;
-  padding:0!important;
-  background:#eef0ed!important;
-}
-.schedule-image.image-frame{aspect-ratio:16/9!important}
-.package-image.image-frame{aspect-ratio:4/3!important}
-.schedule-image.image-frame img,
-.package-image.image-frame img{
-  position:static!important;
-  inset:auto!important;
-  display:block!important;
-  flex:0 0 100%!important;
-  width:100%!important;
-  height:100%!important;
-  min-width:0!important;
-  min-height:0!important;
-  max-width:100%!important;
-  max-height:100%!important;
-  object-fit:contain!important;
-  object-position:center!important;
   padding:0!important;
   margin:0!important;
-}
-@media(max-width:800px){
- .schedule-image.image-frame{aspect-ratio:16/9!important}
-}
-@media(max-width:480px){
- .schedule-image.image-frame,
- .package-image.image-frame{aspect-ratio:4/3!important}
 }
