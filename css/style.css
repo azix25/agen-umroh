@@ -174,3 +174,53 @@ body.lightbox-open{overflow:hidden}
 
 .package-starting-price{display:block;color:#bd5548;font-size:clamp(20px,2.2vw,27px);font-weight:800;line-height:1.35;margin:0 0 14px}
 @media(max-width:480px){.package-starting-price{font-size:22px}}
+
+
+/* Panel pemesanan paket yang dibuka melalui tombol Lihat Lebih Detail. */
+.package-info .detail-toggle{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-top:12px;padding:14px 16px;border:1px solid #56851b;
+  border-radius:5px;background:#72a928;color:#fff;font:600 14px "DM Sans",sans-serif;
+  cursor:pointer;text-align:left;
+}
+.package-info .detail-toggle:hover,.package-info .detail-toggle:focus-visible{
+  background:#527f1e;border-color:#527f1e;color:#fff;outline:2px solid #9bc56b;outline-offset:2px
+}
+.package-booking-panel[hidden]{display:none!important}
+.package-booking-panel{
+  display:grid;gap:12px;margin-top:14px;padding:18px 16px;
+  border:1px solid #d7d7d7;background:#fff;border-radius:4px;
+}
+.package-booking-panel h4{margin:0 0 2px;color:#333;font-size:18px}
+.booking-field{display:grid;gap:7px;color:#333;font-size:14px}
+.booking-field strong{font-weight:700}
+.booking-field select{
+  width:100%;min-height:48px;padding:10px 14px;border:1px solid #d5d5d5;
+  border-radius:4px;background:#fff;color:#666;font:inherit;opacity:1;
+  -webkit-text-fill-color:#666;
+}
+.booking-room-heading{margin:4px 0 0!important}
+.booking-room{
+  padding:12px 12px 10px;border:1px solid #d5d5d5;border-radius:8px;
+  background:#fafafa;color:#444;font-size:14px;line-height:1.5;
+}
+.booking-room>strong{font-weight:700}
+.booking-room>p{margin:4px 0 10px}
+.booking-room>p strong{color:#bd5548}
+.booking-quantity{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;
+  min-height:48px;border:1px solid #d5d5d5;border-radius:6px;overflow:hidden;background:#fff;
+}
+.booking-quantity>span{display:flex;align-items:center;justify-content:center;padding:8px 12px;background:#eee;color:#666}
+.booking-quantity input{width:100%;min-width:0;border:0;border-left:1px solid #ddd;border-right:1px solid #ddd;padding:8px 12px;font:inherit;color:#444;outline-offset:-2px}
+.booking-total{margin:8px 0 2px;padding-top:12px;border-top:1px solid #ddd;color:#d87925;font-size:20px;font-weight:800}
+.booking-action{width:100%;min-height:48px;padding:12px 14px;border-radius:5px;font:600 14px "DM Sans",sans-serif;cursor:pointer}
+.booking-order{border:1px solid #6c9f27;background:#72a928;color:#fff}
+.booking-consult{border:1px solid #9dbb72;background:#fff;color:#779d42}
+.booking-brochure{border:1px solid #9dbb72;background:#fff;color:#779d42}
+.booking-action:hover,.booking-action:focus-visible{filter:brightness(.96);outline:2px solid #9bc56b;outline-offset:2px}
+@media(max-width:480px){
+ .package-booking-panel{padding:14px 12px}
+ .booking-total{font-size:19px}
+ .booking-quantity>span{padding:8px 10px}
+}
