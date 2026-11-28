@@ -236,10 +236,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       const rateLabel = document.createElement("span");
       rateLabel.textContent = label;
       const rateValue = document.createElement("strong");
-      const numericPrice = Number(value);
       rateValue.textContent = value === null || value === undefined || value === ""
         ? "Hubungi Kami"
-        : formatPackagePrice(numericPrice);
+        : String(value);
       rate.append(rateLabel, rateValue);
       rates.append(rate);
     });
@@ -349,9 +348,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     const paxInputs = [];
     const moneyValue = (raw) => {
       if (raw === null || raw === undefined || raw === "") return null;
-      const amount = Number(raw);
+      const source = String(raw).trim();
+      if (!/^(?:rp\\s*)?[0-9][0-9.,\\s]*(?:\\s*(?:jt|juta))?$/i.test(source)) return null;
+      const isMillion = /(?:jt|juta)$/i.test(source);
+      let numberText = source.replace(/^rp\\s*/i, "").replace(/\\s*(?:jt|juta)$/i, "").replace(/\\s/g, "");
+      if (numberText.includes(",") && numberText.includes(".")) numberText = numberText.replace(/\\./g, "").replace(",", ".");
+      else if (isMillion) numberText = numberText.replace(",", ".");
+      else numberText = numberText.replace(/[.,]/g, "");
+      const amount = Number(numberText);
       if (!Number.isFinite(amount) || amount < 0) return null;
-      return amount >= 10000 && amount < 1000000 ? amount * 1000 : amount;
+      return amount * (isMillion ? 1000000 : 1);
     };
     const moneyText = (amount) => "IDR " + new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(amount);
     bookingRates.forEach((room) => {
