@@ -250,3 +250,36 @@ body.lightbox-open{overflow:hidden}
  .booking-customer-form .booking-field input{min-height:62px}
  .booking-customer-form .booking-field textarea{min-height:125px}
 }
+
+
+/* Ukuran bidang nama dan nomor HP diperbesar secara nyata pada layar ponsel. */
+.booking-customer-form .booking-field input[type="text"],
+.booking-customer-form .booking-field input[type="tel"]{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:76px!important;
+  min-height:76px!important;
+  padding:18px 14px!important;
+  border:2px solid #bfc8c2!important;
+  border-radius:7px!important;
+  font-size:18px!important;
+  line-height:1.5!important;
+}
+.booking-customer-form .booking-field textarea{
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:145px!important;
+  min-height:145px!important;
+  padding:16px 14px!important;
+  border:2px solid #bfc8c2!important;
+  border-radius:7px!important;
+  font-size:18px!important;
+  line-height:1.5!important;
+}
+.booking-customer-form .booking-field input:focus,
+.booking-customer-form .booking-field textarea:focus{
+  border-color:#72a928!important;
+  outline:2px solid #9bc56b!important;
+  outline-offset:1px;
+}
