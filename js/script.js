@@ -527,15 +527,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Buka WhatsApp dengan rincian; lampiran PDF dipilih pengguna dari file unduhan.
         const whatsappUrl = "https://wa.me/6281316635003?text=" + encodeURIComponent(
-          message + "\\nPDF rincian pemesanan telah diunduh. Saya akan melampirkannya."
+          message + "\nPDF rincian pemesanan telah diunduh. Saya akan melampirkannya."
         );
-        const whatsappWindow = window.open(whatsappUrl, "_blank", "noopener");
+        const whatsappWindow = window.open(whatsappUrl, "_blank");
         if (!whatsappWindow) {
           total.textContent = "PDF sudah diunduh. Pop-up WhatsApp diblokir; buka WhatsApp dan lampirkan PDF tersebut.";
         }
       } catch (error) {
         if (error?.name === "AbortError") {
-          total.textContent = "Berbagi dibatalkan. Tekan Pesan Paket jika ingin mencoba lagi.";
+          total.textContent = "Proses dibatalkan. Jika PDF belum terunduh, tekan Pesan Paket kembali.";
         } else {
           console.error("Gagal membuat atau membagikan PDF pemesanan:", error);
           total.textContent = error?.message || "PDF gagal dibuat. Silakan coba lagi.";
