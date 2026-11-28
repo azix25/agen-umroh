@@ -84,8 +84,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   const grid = document.getElementById("dynamic-package-grid");
-  const isDetailPage = document.body.dataset.page === "package-detail";
-  const requestedPackageNo = new URLSearchParams(window.location.search).get("paket");
   const scheduleImg = document.getElementById("schedule-preview");
   if (scheduleImg) {
     scheduleImg.tabIndex = 0;
@@ -159,16 +157,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
-  const visiblePackages = isDetailPage && requestedPackageNo
-    ? data.filter(entry => String(entry.package_no) === String(requestedPackageNo))
-    : data;
   grid.replaceChildren();
-  if (!Array.isArray(visiblePackages) || visiblePackages.length === 0) {
+  if (!Array.isArray(data) || data.length === 0) {
     grid.textContent = "Belum ada paket perjalanan yang tersedia.";
     return;
   }
 
-  visiblePackages.forEach((item) => {
+  data.forEach((item) => {
     const card = document.createElement("article");
     card.className = "package-card";
 
@@ -307,10 +302,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     closeDetail.textContent = "Tutup ×";
     closeDetail.setAttribute("aria-label", "Tutup detail paket");
     closeDetail.addEventListener("click", () => {
-      if (isDetailPage) {
-        window.location.href = "index.html#paket";
-        return;
-      }
       detailPanel.hidden = true;
       info.append(detailPanel);
       link.setAttribute("aria-expanded", "false");
@@ -657,10 +648,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     detailPanel.append(customerForm, orderButton, consultButton, brochureButton);
 
     link.addEventListener("click", () => {
-      if (!isDetailPage) {
-        window.location.href = "detail-paket.html?paket=" + encodeURIComponent(item.package_no);
-        return;
-      }
       const willOpen = detailPanel.hidden;
       if (willOpen) {
         document.body.append(detailPanel);
@@ -677,11 +664,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     });
 
-    if (isDetailPage) {
-      detailPanel.hidden = false;
-      link.hidden = true;
-      closeDetail.textContent = "← Kembali ke Paket";
-    }
     info.append(number, title, description, details, seats, priceHeading, startingPrice, rates, inclusions, link, detailPanel);
     card.append(frame, info);
     grid.append(card);
