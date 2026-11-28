@@ -375,7 +375,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       input.type = "number";
       input.min = "0";
       input.step = "1";
-      input.value = "0";
+      input.value = "";
       input.inputMode = "numeric";
       input.setAttribute("aria-label", "Jumlah Pax " + room.name);
       const pax = document.createElement("span");
