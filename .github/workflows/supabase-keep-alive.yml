@@ -1,0 +1,26 @@
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keep-supabase-active:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check Supabase database activity
+        env:
+          SUPABASE_URL: https://nqwqlhcwiwprsbcdadhy.supabase.co
+          SUPABASE_PUBLISHABLE_KEY: sb_publishable_HSLy26SUHWwpow0smZrB2Q_sNchYRDx
+        run: |
+          set -euo pipefail
+          response=$(curl --silent --show-error --fail-with-body \
+            "$SUPABASE_URL/rest/v1/keep_alive?select=id&limit=1" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            -H "Accept: application/json")
+          echo "Supabase database responded successfully: $response"
