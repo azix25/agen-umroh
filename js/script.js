@@ -149,7 +149,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   grid.textContent = "Memuat paket perjalanan…";
   const { data, error } = await db
     .from("package_details")
-    .select("package_no, package_name, trip_name, price, quad_price, triple_price, double_price")
+    .select("package_no, package_name, trip_name, price, quad_price, triple_price, double_price, departure_date, duration_days, makkah_hotel, madinah_hotel, airline, airport, available_seats, package_description, albaik_included, full_equipment")
     .order("package_no");
 
   if (error) {
@@ -195,10 +195,37 @@ document.addEventListener("DOMContentLoaded", async () => {
     number.textContent = "PAKET " + String(item.package_no).padStart(2, "0");
 
     const title = document.createElement("h3");
-    title.textContent = item.package_name || "Nama Paket Perjalanan";
+    title.textContent = (item.package_name || "Nama Paket Perjalanan") + (item.duration_days ? " " + item.duration_days + " HARI" : "");
 
     const description = document.createElement("p");
-    description.textContent = item.trip_name || "Hubungi kami untuk informasi paket.";
+    description.className = "package-description";
+    description.textContent = item.package_description || item.trip_name || "Hubungi kami untuk informasi paket.";
+
+    const details = document.createElement("ul");
+    details.className = "package-details";
+    const detailItems = [
+      ["▦", item.departure_date ? new Date(item.departure_date + "T00:00:00").toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" }) : ""],
+      ["▤", item.makkah_hotel ? "Hotel " + item.makkah_hotel + " (Makkah)" : ""],
+      ["▤", item.madinah_hotel ? "Hotel " + item.madinah_hotel + " (Madinah)" : ""],
+      ["✈", item.airline || ""],
+      ["⌖", item.airport || ""]
+    ];
+    detailItems.forEach(([symbol, value]) => {
+      if (!value) return;
+      const li = document.createElement("li");
+      const icon = document.createElement("span");
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = symbol;
+      const text = document.createElement("span");
+      text.textContent = value;
+      li.append(icon, text);
+      details.append(li);
+    });
+    const seats = document.createElement("p");
+    seats.className = "package-seats";
+    if (item.available_seats !== null && item.available_seats !== undefined) {
+      seats.textContent = "Sisa Seat : " + item.available_seats;
+    }
 
     const rates = document.createElement("div");
     rates.className = "package-rates";
@@ -250,7 +277,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     arrow.setAttribute("aria-hidden", "true");
     link.append(linkText, arrow);
 
-    info.append(number, title, description, rates, link);
+    const inclusions = document.createElement("div");
+    inclusions.className = "package-inclusions";
+    if (item.albaik_included) {
+      const tag = document.createElement("span");
+      tag.textContent = "+ FREE ALBAIK";
+      inclusions.append(tag);
+    }
+    if (item.full_equipment) {
+      const tag = document.createElement("span");
+      tag.textContent = "+ FULL PERLENGKAPAN";
+      inclusions.append(tag);
+    }
+    const priceHeading = document.createElement("p");
+    priceHeading.className = "package-price-heading";
+    priceHeading.textContent = "Harga mulai :";
+    info.append(number, title, description, details, seats, priceHeading, rates, inclusions, link);
     card.append(frame, info);
     grid.append(card);
   });
