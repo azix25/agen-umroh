@@ -184,3 +184,46 @@ body.lightbox-open{overflow:hidden}
   object-fit:initial!important;
   object-position:center!important;
 }
+
+
+/* Kolom tetap, seluruh foto masuk di dalam kolom tanpa tertimpa */
+.schedule-image.image-frame,
+.package-image.image-frame{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  height:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  padding:0!important;
+  background:#eef0ed!important;
+}
+.schedule-image.image-frame{aspect-ratio:16/9!important}
+.package-image.image-frame{aspect-ratio:4/3!important}
+.schedule-image.image-frame img,
+.package-image.image-frame img{
+  position:static!important;
+  inset:auto!important;
+  display:block!important;
+  flex:0 0 100%!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:0!important;
+  margin:0!important;
+}
+@media(max-width:800px){
+ .schedule-image.image-frame{aspect-ratio:16/9!important}
+}
+@media(max-width:480px){
+ .schedule-image.image-frame,
+ .package-image.image-frame{aspect-ratio:4/3!important}
+}
