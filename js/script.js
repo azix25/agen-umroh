@@ -127,8 +127,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   const formatPackagePrice = (value) => {
     const amount = Number(value);
     if (!Number.isFinite(amount)) return "Hubungi Kami";
+    // Data lama kadang tersimpan dalam satuan ribuan rupiah (contoh 31500 = 31,5 jt).
+    // Data baru yang tersimpan sebagai rupiah penuh (contoh 31500000) tetap didukung.
     if (amount >= 1000000) {
       const millions = amount / 1000000;
+      const formatted = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 }).format(millions);
+      return formatted + " jt";
+    }
+    if (amount >= 10000) {
+      const millions = amount / 1000;
       const formatted = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 }).format(millions);
       return formatted + " jt";
     }
