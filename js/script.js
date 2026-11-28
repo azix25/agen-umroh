@@ -371,7 +371,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       roomPrice.append(document.createTextNode("Harga : "));
       const priceStrong = document.createElement("strong");
       const amount = moneyValue(room.price);
-      priceStrong.textContent = amount === null ? "Hubungi Kami" : moneyText(amount) + "/Pax";
+      priceStrong.textContent = room.price === null || room.price === undefined || room.price === "" ? "Hubungi Kami" : String(room.price) + "/Pax";
       roomPrice.append(priceStrong);
       const quantity = document.createElement("div");
       quantity.className = "booking-quantity";
