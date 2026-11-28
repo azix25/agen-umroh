@@ -397,8 +397,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       return button;
     };
     const orderButton = actionButton("Pesan Paket", "booking-order");
-    orderButton.addEventListener("click", () => {
-      const selected = paxInputs.map(({ room, input, amount }) => ({ name: room.name, count: Math.max(0, Math.floor(Number(input.value) || 0)), amount })).filter(entry => entry.count > 0);
+    orderButton.addEventListener("click", async () => {
+      const selected = paxInputs.map(({ room, input, amount }) => ({
+        name: room.name,
+        count: Math.max(0, Math.floor(Number(input.value) || 0)),
+        amount
+      })).filter(entry => entry.count > 0);
       if (!selected.length) {
         total.textContent = "Silakan isi jumlah Pax terlebih dahulu.";
         return;
@@ -413,7 +417,131 @@ document.addEventListener("DOMContentLoaded", async () => {
         "Total estimasi: " + moneyText(sum),
         ...(selected.some(entry => entry.amount === null) ? ["Catatan: Harga kamar yang belum tercantum akan dikonfirmasi admin."] : [])
       ].join("\n");
-      window.open("https://wa.me/6281316635003?text=" + encodeURIComponent(message), "_blank", "noopener");
+
+      orderButton.disabled = true;
+      orderButton.textContent = "Membuat PDF...";
+      const loadPdfLibrary = async () => {
+        if (window.jspdf?.jsPDF) return window.jspdf.jsPDF;
+        const loaded = await new Promise(resolve => {
+          const script = document.createElement("script");
+          script.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js";
+          script.onload = () => resolve(true);
+          script.onerror = () => resolve(false);
+          document.head.appendChild(script);
+        });
+        return loaded && window.jspdf?.jsPDF ? window.jspdf.jsPDF : null;
+      };
+      const safeFilePart = value => String(value || "paket").normalize("NFKD")
+        .replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 45) || "paket";
+      try {
+        const JsPDF = await loadPdfLibrary();
+        if (!JsPDF) throw new Error("Pustaka PDF tidak dapat dimuat. Periksa koneksi internet.");
+        const doc = new JsPDF({ unit: "mm", format: "a4" });
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const margin = 18;
+        const usableWidth = pageWidth - margin * 2;
+        let y = 20;
+        const addLine = (label, value, options = {}) => {
+          const textValue = String(value ?? "-").trim() || "-";
+          const lines = doc.splitTextToSize((label ? label + ": " : "") + textValue, usableWidth);
+          const lineHeight = options.lineHeight || 6;
+          if (y + lines.length * lineHeight > 278) {
+            doc.addPage();
+            y = 20;
+          }
+          if (options.bold) doc.setFont("helvetica", "bold");
+          else doc.setFont("helvetica", "normal");
+          doc.setFontSize(options.size || 10);
+          doc.text(lines, margin, y);
+          y += lines.length * lineHeight + (options.after ?? 2);
+        };
+        doc.setFillColor(16, 43, 54);
+        doc.rect(0, 0, pageWidth, 34, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(17);
+        doc.text("DARUL HAROMAIN", margin, 15);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9);
+        doc.text("RINCIAN PEMESANAN PAKET UMROH & HAJI", margin, 23);
+        y = 45;
+        doc.setTextColor(30, 45, 50);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(15);
+        const packageTitle = doc.splitTextToSize(item.package_name || "Paket Perjalanan", usableWidth);
+        doc.text(packageTitle, margin, y);
+        y += packageTitle.length * 7 + 4;
+        doc.setDrawColor(201, 166, 107);
+        doc.line(margin, y, pageWidth - margin, y);
+        y += 9;
+        addLine("Program", durationText);
+        addLine("Tanggal keberangkatan", dateText);
+        addLine("Bandara", airportText);
+        addLine("Hotel Makkah", item.makkah_hotel || "-");
+        addLine("Hotel Madinah", item.madinah_hotel || "-");
+        addLine("Maskapai", item.airline || "-");
+        addLine("Sisa kursi", item.available_seats ?? "-");
+        if (item.package_description || item.trip_name) addLine("Keterangan", item.package_description || item.trip_name);
+        y += 3;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.text("RINCIAN PILIHAN KAMAR", margin, y);
+        y += 8;
+        selected.forEach(entry => {
+          const priceLine = entry.amount === null ? "Harga dikonfirmasi admin" : moneyText(entry.amount) + " / Pax";
+          addLine(entry.name + " (" + entry.count + " Pax)", priceLine, { after: 3 });
+        });
+        y += 2;
+        doc.setFillColor(246, 244, 239);
+        doc.roundedRect(margin, y, usableWidth, 18, 2, 2, "F");
+        doc.setTextColor(80, 80, 80);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10);
+        doc.text("TOTAL ESTIMASI", margin + 4, y + 7);
+        doc.setTextColor(189, 85, 72);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(14);
+        doc.text(moneyText(sum), margin + 4, y + 14);
+        y += 27;
+        doc.setTextColor(70, 80, 82);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9);
+        addLine("", "Dokumen ini merupakan rincian permintaan pemesanan, bukan bukti pembayaran atau tiket keberangkatan.", { size: 8, after: 3 });
+        addLine("", "Konfirmasi ketersediaan dan pembayaran melalui WhatsApp 081316635003.", { size: 8, after: 3 });
+        addLine("", "Dibuat: " + new Date().toLocaleString("id-ID"), { size: 8, after: 0 });
+        const filename = "Pemesanan-" + safeFilePart(item.package_name) + ".pdf";
+        const blob = doc.output("blob");
+        const pdfFile = new File([blob], filename, { type: "application/pdf" });
+        if (navigator.share && navigator.canShare?.({ files: [pdfFile] })) {
+          await navigator.share({
+            files: [pdfFile],
+            title: "Pemesanan " + (item.package_name || "Paket Umroh"),
+            text: message + "\nPDF rincian pemesanan terlampir."
+          });
+          total.textContent = "PDF siap dibagikan. Pilih WhatsApp untuk mengirim ke admin.";
+        } else {
+          const url = URL.createObjectURL(blob);
+          const download = document.createElement("a");
+          download.href = url;
+          download.download = filename;
+          document.body.append(download);
+          download.click();
+          download.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+          window.open("https://wa.me/6281316635003?text=" + encodeURIComponent(message + "\nPDF rincian pemesanan sudah diunduh. Mohon lampirkan PDF tersebut."), "_blank", "noopener");
+          total.textContent = "PDF diunduh. Lampirkan file PDF tersebut di WhatsApp sebelum mengirim.";
+        }
+      } catch (error) {
+        if (error?.name === "AbortError") {
+          total.textContent = "Berbagi dibatalkan. Tekan Pesan Paket jika ingin mencoba lagi.";
+        } else {
+          console.error("Gagal membuat atau membagikan PDF pemesanan:", error);
+          total.textContent = error?.message || "PDF gagal dibuat. Silakan coba lagi.";
+        }
+      } finally {
+        orderButton.disabled = false;
+        orderButton.textContent = "Pesan Paket";
+      }
     });
     const consultButton = actionButton("Konsultasi Paket", "booking-consult");
     consultButton.addEventListener("click", () => {
