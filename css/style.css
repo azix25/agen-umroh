@@ -104,3 +104,40 @@ body.lightbox-open{overflow:hidden}
     min-height:0;
   }
 }
+
+
+/* Rincian harga paket berdasarkan tipe kamar. */
+.package-rates{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:12px 0 18px;
+}
+.package-rate{
+  min-width:0;
+  padding:10px 8px;
+  border:1px solid #e8e4da;
+  border-radius:5px;
+  background:#faf9f6;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.package-rate span{
+  color:#987643;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+.package-rate strong{
+  color:#172f38;
+  font-size:11px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.package-rate-legacy{grid-column:1/-1;font-size:11px;color:#718087}
+@media(max-width:480px){
+  .package-rates{gap:6px}
+  .package-rate{padding:9px 6px}
+  .package-rate strong{font-size:10px}
+}
