@@ -259,20 +259,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       rates.append(legacyRate);
     }
 
-    const link = document.createElement("a");
-    link.className = "player-link";
-    link.target = "_blank";
-    link.rel = "noopener";
-    const message = "Assalamualaikum, saya ingin bertanya tentang "
-      + (item.package_name || "paket perjalanan")
-      + (item.trip_name ? " (" + item.trip_name + ")" : "")
-      + (item.price == null ? "" : " dengan harga " + formatPackagePrice(item.price));
-    link.href = "https://wa.me/6281316635003?text=" + encodeURIComponent(message);
-
+    const link = document.createElement("button");
+    link.type = "button";
+    link.className = "player-link detail-toggle";
+    link.setAttribute("aria-expanded", "false");
     const linkText = document.createElement("span");
-    linkText.textContent = "Tanya Paket via WhatsApp";
+    linkText.textContent = "Lihat Lebih Detail";
     const arrow = document.createElement("span");
-    arrow.textContent = "↗";
+    arrow.textContent = "⌄";
     arrow.setAttribute("aria-hidden", "true");
     link.append(linkText, arrow);
 
@@ -297,7 +291,158 @@ document.addEventListener("DOMContentLoaded", async () => {
     const legacyPrice = Number(item.price);
     const lowestPrice = validPrices.length ? Math.min(...validPrices) : (Number.isFinite(legacyPrice) && legacyPrice > 0 ? legacyPrice : null);
     startingPrice.textContent = lowestPrice === null ? "Hubungi Kami" : "IDR " + new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(lowestPrice);
-    info.append(number, title, description, details, seats, priceHeading, startingPrice, rates, inclusions, link);
+    const detailPanel = document.createElement("section");
+    detailPanel.className = "package-booking-panel";
+    detailPanel.hidden = true;
+    detailPanel.setAttribute("aria-label", "Form pemesanan " + (item.package_name || "paket perjalanan"));
+
+    const bookingTitle = document.createElement("h4");
+    bookingTitle.textContent = "Pesan Paket";
+    detailPanel.append(bookingTitle);
+
+    const makeSelectField = (labelText, value, displayValue) => {
+      const label = document.createElement("label");
+      label.className = "booking-field";
+      const caption = document.createElement("strong");
+      caption.textContent = labelText;
+      const select = document.createElement("select");
+      const option = document.createElement("option");
+      option.value = value || "";
+      option.textContent = displayValue || "Informasi belum diisi";
+      select.append(option);
+      select.disabled = true;
+      label.append(caption, select);
+      return label;
+    };
+    const durationText = item.duration_days ? "Umrah " + item.duration_days + " Hari" : "Program perjalanan";
+    const dateText = item.departure_date
+      ? new Date(item.departure_date + "T00:00:00").toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" }) + (item.available_seats !== null && item.available_seats !== undefined ? " (" + item.available_seats + " Seat Tersedia)" : "")
+      : "Tanggal belum ditentukan";
+    const airportText = item.airport || "Bandara belum ditentukan";
+    detailPanel.append(
+      makeSelectField("Program Hari", String(item.duration_days || ""), durationText),
+      makeSelectField("Bandara Keberangkatan", item.airport || "", airportText),
+      makeSelectField("Tanggal Keberangkatan", item.departure_date || "", dateText)
+    );
+
+    const roomHeading = document.createElement("h4");
+    roomHeading.className = "booking-room-heading";
+    roomHeading.textContent = "Pilihan Kamar";
+    detailPanel.append(roomHeading);
+
+    const bookingRates = [
+      { key: "double", name: "Double", capacity: "1 Kamar ber-2", price: item.double_price },
+      { key: "triple", name: "Triple", capacity: "1 Kamar ber-3", price: item.triple_price },
+      { key: "quad", name: "Quad", capacity: "1 Kamar ber-4", price: item.quad_price }
+    ];
+    const paxInputs = [];
+    const moneyValue = (raw) => {
+      const amount = Number(raw);
+      if (!Number.isFinite(amount) || amount < 0) return null;
+      return amount >= 10000 && amount < 1000000 ? amount * 1000 : amount;
+    };
+    const moneyText = (amount) => "IDR " + new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(amount);
+    bookingRates.forEach((room) => {
+      const roomCard = document.createElement("div");
+      roomCard.className = "booking-room";
+      const roomName = document.createElement("strong");
+      roomName.textContent = room.name + " ";
+      const capacity = document.createElement("span");
+      capacity.textContent = "(" + room.capacity + ")";
+      const roomPrice = document.createElement("p");
+      roomPrice.append(document.createTextNode("Harga : "));
+      const priceStrong = document.createElement("strong");
+      const amount = moneyValue(room.price);
+      priceStrong.textContent = amount === null ? "Hubungi Kami" : moneyText(amount) + "/Pax";
+      roomPrice.append(priceStrong);
+      const quantity = document.createElement("div");
+      quantity.className = "booking-quantity";
+      const quantityLabel = document.createElement("span");
+      quantityLabel.textContent = "Jumlah";
+      const input = document.createElement("input");
+      input.type = "number";
+      input.min = "0";
+      input.step = "1";
+      input.value = "0";
+      input.inputMode = "numeric";
+      input.setAttribute("aria-label", "Jumlah Pax " + room.name);
+      const pax = document.createElement("span");
+      pax.textContent = "Pax";
+      quantity.append(quantityLabel, input, pax);
+      roomCard.append(roomName, capacity, roomPrice, quantity);
+      detailPanel.append(roomCard);
+      paxInputs.push({ room, input, amount });
+    });
+
+    const total = document.createElement("p");
+    total.className = "booking-total";
+    total.textContent = "Total : IDR 0";
+    const updateTotal = () => {
+      let sum = 0;
+      paxInputs.forEach(({ input, amount }) => {
+        const count = Math.max(0, Math.floor(Number(input.value) || 0));
+        if (amount !== null) sum += count * amount;
+      });
+      total.textContent = "Total : " + moneyText(sum);
+      return sum;
+    };
+    paxInputs.forEach(({ input }) => input.addEventListener("input", updateTotal));
+    detailPanel.append(total);
+
+    const actionButton = (text, className) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "booking-action " + className;
+      button.textContent = text;
+      return button;
+    };
+    const orderButton = actionButton("Pesan Paket", "booking-order");
+    orderButton.addEventListener("click", () => {
+      const selected = paxInputs.map(({ room, input }) => ({ name: room.name, count: Math.max(0, Math.floor(Number(input.value) || 0)) })).filter(entry => entry.count > 0);
+      if (!selected.length) {
+        total.textContent = "Silakan isi jumlah Pax terlebih dahulu.";
+        return;
+      }
+      const sum = updateTotal();
+      const message = [
+        "Assalamualaikum, saya ingin memesan paket " + (item.package_name || "Umrah"),
+        "Program: " + durationText,
+        "Bandara: " + airportText,
+        "Keberangkatan: " + dateText,
+        ...selected.map(entry => entry.name + ": " + entry.count + " Pax"),
+        "Total estimasi: " + moneyText(sum)
+      ].join("\n");
+      window.open("https://wa.me/6281316635003?text=" + encodeURIComponent(message), "_blank", "noopener");
+    });
+    const consultButton = actionButton("Konsultasi Paket", "booking-consult");
+    consultButton.addEventListener("click", () => {
+      const message = "Assalamualaikum, saya ingin konsultasi paket " + (item.package_name || "Umrah") + ". Mohon informasi lebih lanjut.";
+      window.open("https://wa.me/6281316635003?text=" + encodeURIComponent(message), "_blank", "noopener");
+    });
+    const brochureButton = actionButton("Download Brosur", "booking-brochure");
+    brochureButton.addEventListener("click", () => {
+      const brochure = window.open("", "_blank");
+      if (!brochure) {
+        alert("Izinkan pop-up untuk membuka brosur dan menyimpannya sebagai PDF.");
+        return;
+      }
+      const safe = (value) => String(value ?? "").replace(/[&<>"]/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[char]));
+      const roomLines = bookingRates.map(room => "<li>" + safe(room.name) + " — " + safe(room.price == null ? "Hubungi Kami" : moneyText(moneyValue(room.price))) + "/Pax</li>").join("");
+      brochure.document.write("<!doctype html><html lang='id'><meta charset='utf-8'><title>Brosur " + safe(item.package_name) + "</title><style>body{font:16px Arial,sans-serif;color:#263238;max-width:760px;margin:40px auto;padding:24px}h1{color:#78a936}li{margin:12px 0}.meta{line-height:1.9}button{padding:12px 20px;background:#78a936;color:white;border:0;border-radius:5px}@media print{button{display:none}}</style><h1>" + safe(item.package_name) + "</h1><p>" + safe(item.package_description || item.trip_name || "") + "</p><div class='meta'>Program: " + safe(durationText) + "<br>Tanggal: " + safe(dateText) + "<br>Hotel Makkah: " + safe(item.makkah_hotel || "-") + "<br>Hotel Madinah: " + safe(item.madinah_hotel || "-") + "<br>Maskapai: " + safe(item.airline || "-") + "<br>Bandara: " + safe(airportText) + "</div><h2>Pilihan Harga</h2><ul>" + roomLines + "</ul><p>Hubungi WhatsApp 081316635003 untuk konfirmasi.</p><button onclick='window.print()'>Cetak / Simpan PDF</button></html>");
+      brochure.document.close();
+      brochure.focus();
+    });
+    detailPanel.append(orderButton, consultButton, brochureButton);
+
+    link.addEventListener("click", () => {
+      const willOpen = detailPanel.hidden;
+      detailPanel.hidden = !willOpen;
+      link.setAttribute("aria-expanded", String(willOpen));
+      arrow.textContent = willOpen ? "⌃" : "⌄";
+      if (willOpen) detailPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    info.append(number, title, description, details, seats, priceHeading, startingPrice, rates, inclusions, link, detailPanel);
     card.append(frame, info);
     grid.append(card);
   });
