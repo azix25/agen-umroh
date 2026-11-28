@@ -238,3 +238,15 @@ body.lightbox-open{overflow:hidden}
 .booking-customer-form .booking-field textarea{min-height:92px;resize:vertical}
 .booking-customer-form .booking-field input:focus,
 .booking-customer-form .booking-field textarea:focus{outline:2px solid #9bc56b;outline-offset:1px;border-color:#72a928}
+
+
+/* Form data pemesanan: bidang input dibuat lebih tinggi dan mudah disentuh di HP. */
+.booking-customer-form>h4{font-size:22px;font-weight:800;line-height:1.35;margin:4px 0 2px}
+.booking-customer-form .booking-field{gap:9px;font-size:17px}
+.booking-customer-form .booking-field strong{font-size:17px;font-weight:800}
+.booking-customer-form .booking-field input{min-height:60px;padding:14px 13px;font-size:17px;line-height:1.4}
+.booking-customer-form .booking-field textarea{min-height:120px;padding:14px 13px;font-size:17px;line-height:1.5}
+@media(max-width:480px){
+ .booking-customer-form .booking-field input{min-height:62px}
+ .booking-customer-form .booking-field textarea{min-height:125px}
+}
