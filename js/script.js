@@ -163,6 +163,21 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
   }
 
+  // Satu parser dipakai untuk harga mulai dan kalkulasi pemesanan agar format admin konsisten.
+  const parseRoomPrice = (raw) => {
+    if (raw === null || raw === undefined || raw === "") return null;
+    const source = String(raw).trim();
+    if (!/^(?:rp\\s*)?[0-9][0-9.,\\s]*(?:\\s*(?:jt|juta))?$/i.test(source)) return null;
+    const isMillion = /(?:jt|juta)$/i.test(source);
+    let numberText = source.replace(/^rp\\s*/i, "").replace(/\\s*(?:jt|juta)$/i, "").replace(/\\s/g, "");
+    if (numberText.includes(",") && numberText.includes(".")) numberText = numberText.replace(/\\./g, "").replace(",", ".");
+    else if (isMillion) numberText = numberText.replace(",", ".");
+    else numberText = numberText.replace(/[.,]/g, "");
+    const amount = Number(numberText);
+    if (!Number.isFinite(amount) || amount < 0) return null;
+    return amount * (isMillion ? 1000000 : 1);
+  };
+
   data.forEach((item) => {
     const card = document.createElement("article");
     card.className = "package-card";
@@ -286,7 +301,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     priceHeading.textContent = "Harga mulai :";
     const startingPrice = document.createElement("strong");
     startingPrice.className = "package-starting-price";
-    const validPrices = rateItems.map(([, value]) => Number(value)).filter(value => Number.isFinite(value) && value > 0).map(value => value >= 10000 && value < 1000000 ? value * 1000 : value);
+    const validPrices = rateItems.map(([, value]) => parseRoomPrice(value)).filter(value => value !== null && value > 0);
     const legacyPrice = Number(item.price);
     const lowestPrice = validPrices.length ? Math.min(...validPrices) : (Number.isFinite(legacyPrice) && legacyPrice > 0 ? legacyPrice : null);
     startingPrice.textContent = lowestPrice === null ? "Hubungi Kami" : "IDR " + new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(lowestPrice);
@@ -346,19 +361,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       { key: "quad", name: "Quad", capacity: "1 Kamar ber-4", price: item.quad_price }
     ];
     const paxInputs = [];
-    const moneyValue = (raw) => {
-      if (raw === null || raw === undefined || raw === "") return null;
-      const source = String(raw).trim();
-      if (!/^(?:rp\\s*)?[0-9][0-9.,\\s]*(?:\\s*(?:jt|juta))?$/i.test(source)) return null;
-      const isMillion = /(?:jt|juta)$/i.test(source);
-      let numberText = source.replace(/^rp\\s*/i, "").replace(/\\s*(?:jt|juta)$/i, "").replace(/\\s/g, "");
-      if (numberText.includes(",") && numberText.includes(".")) numberText = numberText.replace(/\\./g, "").replace(",", ".");
-      else if (isMillion) numberText = numberText.replace(",", ".");
-      else numberText = numberText.replace(/[.,]/g, "");
-      const amount = Number(numberText);
-      if (!Number.isFinite(amount) || amount < 0) return null;
-      return amount * (isMillion ? 1000000 : 1);
-    };
+    const moneyValue = parseRoomPrice;
     const moneyText = (amount) => "IDR " + new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(amount);
     bookingRates.forEach((room) => {
       const roomCard = document.createElement("div");
