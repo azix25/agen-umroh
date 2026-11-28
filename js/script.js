@@ -303,6 +303,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     closeDetail.setAttribute("aria-label", "Tutup detail paket");
     closeDetail.addEventListener("click", () => {
       detailPanel.hidden = true;
+      info.append(detailPanel);
       link.setAttribute("aria-expanded", "false");
       arrow.textContent = "⌄";
     });
@@ -648,10 +649,19 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     link.addEventListener("click", () => {
       const willOpen = detailPanel.hidden;
-      detailPanel.hidden = !willOpen;
-      link.setAttribute("aria-expanded", String(willOpen));
-      arrow.textContent = willOpen ? "⌃" : "⌄";
-      if (willOpen) { detailPanel.scrollTop = 0; closeDetail.focus(); }
+      if (willOpen) {
+        document.body.append(detailPanel);
+        detailPanel.hidden = false;
+        detailPanel.scrollTop = 0;
+        link.setAttribute("aria-expanded", "true");
+        arrow.textContent = "⌃";
+        closeDetail.focus();
+      } else {
+        detailPanel.hidden = true;
+        info.append(detailPanel);
+        link.setAttribute("aria-expanded", "false");
+        arrow.textContent = "⌄";
+      }
     });
 
     info.append(number, title, description, details, seats, priceHeading, startingPrice, rates, inclusions, link, detailPanel);
