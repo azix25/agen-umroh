@@ -296,6 +296,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     detailPanel.hidden = true;
     detailPanel.setAttribute("aria-label", "Form pemesanan " + (item.package_name || "paket perjalanan"));
 
+    const closeDetail = document.createElement("button");
+    closeDetail.type = "button";
+    closeDetail.className = "booking-close";
+    closeDetail.textContent = "Tutup ×";
+    closeDetail.setAttribute("aria-label", "Tutup detail paket");
+    closeDetail.addEventListener("click", () => {
+      detailPanel.hidden = true;
+      link.setAttribute("aria-expanded", "false");
+      arrow.textContent = "⌄";
+    });
+    detailPanel.append(closeDetail);
     const bookingTitle = document.createElement("h4");
     bookingTitle.textContent = "Pesan Paket";
     detailPanel.append(bookingTitle);
@@ -640,7 +651,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       detailPanel.hidden = !willOpen;
       link.setAttribute("aria-expanded", String(willOpen));
       arrow.textContent = willOpen ? "⌃" : "⌄";
-      if (willOpen) detailPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (willOpen) { detailPanel.scrollTop = 0; closeDetail.focus(); }
     });
 
     info.append(number, title, description, details, seats, priceHeading, startingPrice, rates, inclusions, link, detailPanel);
