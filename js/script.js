@@ -136,8 +136,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       return formatted + " jt";
     }
     if (amount >= 10000) {
-      const millions = amount / 1000;
-      const formatted = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 }).format(millions);
+      // Harga lama disimpan dalam angka ribuan juta; pertahankan semua digit,
+      // misalnya 31500 ditampilkan sebagai 31.500 jt (bukan 31,5 jt).
+      const formatted = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(amount);
       return formatted + " jt";
     }
     // Semua harga paket ditampilkan tanpa simbol atau kata mata uang.
