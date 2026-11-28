@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#102b36">
+<title>Kelola Perjalanan | DARUL HARAMAIN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261128-layoutfix1">
+<style>
+:root{--admin-ink:#172f38;--admin-deep:#102b36;--admin-gold:#c9a66b;--admin-muted:#718087;--admin-line:#e5e8e4;--admin-bg:#f4f5f2}
+.admin-page{min-height:100vh;background:var(--admin-bg);padding:30px 18px 56px;color:var(--admin-ink)}
+.admin-wrap{max-width:980px;margin:0 auto}
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;background:#fff;border:1px solid var(--admin-line);border-radius:12px;box-shadow:0 5px 20px #172f3808;margin-bottom:22px}
+.admin-brand{display:flex;align-items:center;gap:12px}.admin-brand .brand-mark{border-radius:8px}.admin-brand strong{font-size:13px;letter-spacing:1px}.admin-brand small{display:block;font-size:9px;color:var(--admin-muted);letter-spacing:2px;margin-top:4px}
+.admin-top-actions{display:flex;align-items:center;gap:12px}.admin-back{font-size:12px;color:#886b3d;font-weight:700}
+.admin-card{background:#fff;border:1px solid var(--admin-line);border-radius:12px;padding:26px;margin-bottom:18px;box-shadow:0 5px 20px #172f3808}
+.admin-card h1,.admin-card h2{font-family:'Playfair Display',serif;color:var(--admin-ink);margin-top:0}
+.admin-card h1{font-size:clamp(25px,4vw,34px);margin-bottom:8px}.admin-card h2{font-size:22px;margin-bottom:8px}
+.admin-card p{font-size:13px;color:var(--admin-muted);line-height:1.75;margin-top:0}
+.admin-form{display:grid;gap:15px;max-width:440px}.admin-form label,.upload-row label,.package-edit-row label{font-size:12px;font-weight:700;color:var(--admin-ink)}
+.admin-form input,.upload-row input,.package-edit-row input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #d9ded9;border-radius:7px;margin-top:7px;font:inherit;background:#fff}
+.admin-btn{border:0;border-radius:7px;background:var(--admin-deep);color:#fff;padding:13px 18px;font-weight:700;font-size:12px;cursor:pointer;transition:transform .15s,background .15s}
+.admin-btn:hover{background:#1b4654;transform:translateY(-1px)}.admin-btn.gold{background:var(--admin-gold);color:var(--admin-ink)}.admin-btn.gold:hover{background:#d7b77f}.admin-btn:disabled{opacity:.55;cursor:wait;transform:none}
+.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.upload-row{border:1px solid var(--admin-line);border-radius:9px;padding:16px;background:#fbfcfa;min-width:0}
+.upload-row img{width:100%;height:210px;object-fit:contain;object-position:center;background:#edf0ed;border-radius:6px;margin:12px 0;padding:8px;box-sizing:border-box}
+.upload-row input{font-size:12px;padding:10px}
+.admin-hidden{display:none!important}
+.package-editor{display:grid;gap:14px;margin-top:18px}
+.package-edit-row{border:1px solid var(--admin-line);border-radius:9px;padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:#fbfcfa}
+.package-edit-row h3{grid-column:1/-1;margin:0;color:var(--admin-ink);font-size:15px}
+.package-edit-row input{display:block}
+.package-edit-row button{justify-self:start}
+.admin-status{font-size:12px;margin-top:14px;color:#9a7138;min-height:18px;line-height:1.6}
+.preview-error{display:block;color:#9b3d35;font-size:11px;line-height:1.5;margin-top:4px}
+.admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.admin-nav a{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid var(--admin-line);border-radius:8px;background:#fff;color:#596a6e;font-size:12px;font-weight:700}
+.admin-nav a.active{background:var(--admin-deep);border-color:var(--admin-deep);color:#fff}
+.admin-section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.admin-section-head p{max-width:650px;margin-bottom:0}
+.admin-section-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;background:#f3eadb;color:#8a6938;border-radius:10px;font-size:20px}
+.admin-tip{padding:13px 15px;background:#f7f4ed;border:1px solid #eee5d5;border-radius:8px;color:#776344;font-size:12px;line-height:1.6;margin:16px 0}
+@media(max-width:640px){.admin-page{padding:14px 12px 36px}.admin-topbar{padding:14px 15px;align-items:flex-start}.admin-top-actions{flex-direction:column;align-items:flex-end;gap:8px}.admin-card{padding:19px}.admin-grid{grid-template-columns:1fr}.package-edit-row{grid-template-columns:1fr}.admin-section-head{gap:10px}.admin-section-icon{width:36px;height:36px;flex-basis:36px}}
+.admin-packages-page .packages-link{background:var(--admin-deep);border-color:var(--admin-deep);color:#fff}.admin-packages-page .images-link{background:#fff;color:#596a6e}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js" defer></script>
+<script src="js/admin.js?v=20261128-splitadmin1" defer></script>
+</head><body><main class="admin-page admin-packages-page"><div class="admin-wrap">
+<header class="admin-topbar"><a class="brand admin-brand" href="index.html"><span class="brand-mark">DH</span><span><strong>DARUL HARAMAIN</strong><small>ADMINISTRATOR</small></span></a><div class="admin-top-actions"><a class="admin-back" href="index.html">← Website</a></div></header>
+<section class="admin-card" id="login-panel">
+<h1>Login Admin</h1>
+<p>Masuk menggunakan akun administrator DARUL HARAMAIN. Halaman ini hanya dapat diakses oleh akun admin yang telah diberi izin.</p>
+<form class="admin-form" id="login-form">
+<label>Email admin<input id="email" type="email" autocomplete="username" required></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+<button class="admin-btn" id="login-button" type="submit">Masuk ke Panel Admin</button>
+</form><div class="admin-status" id="login-status" role="status"></div>
+</section><section class="admin-card admin-hidden" id="dashboard">
+<div class="admin-section-head"><div><h1>Panel Administrator</h1><p>Kelola konten website DARUL HARAMAIN melalui menu di bawah ini.</p></div><button class="admin-btn" id="logout-button" type="button">Keluar</button></div>
+<nav class="admin-nav" aria-label="Menu administrasi">
+<a class="images-link" href="admin.html">▧ Gambar &amp; Logo</a>
+<a class="packages-link" aria-current="page" href="admin-perjalanan.html">▤ Kelola Perjalanan</a>
+</nav>
+<section class="admin-card packages-panel">
+<div class="admin-section-head"><div><h2>Kelola Perjalanan</h2><p>Atur nama perjalanan, nama paket, harga, dan jumlah kolom paket yang tampil di website.</p></div><span class="admin-section-icon" aria-hidden="true">▤</span></div>
+<div class="admin-tip">Perubahan paket tetap tersimpan ke Supabase dan akan ditampilkan otomatis di halaman utama.</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px"><button class="admin-btn gold" id="add-package-button" type="button">＋ Tambah Kolom Paket</button></div>
+<div id="package-editor" class="package-editor"></div><div class="admin-status" id="package-status" role="status"></div>
+</section>
+</section></div></main></body></html>
