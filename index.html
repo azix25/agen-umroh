@@ -10,31 +10,54 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#172f38;--deep:#102b36;--gold:#c9a66b;--muted:#718087}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#f7f6f1,#e9eeeb);color:var(--ink);font-family:"DM Sans",sans-serif}
-main{min-height:100vh;display:grid;place-items:center;padding:32px 18px}
-.wrap{width:min(920px,100%);text-align:center}
-.kicker{font-size:10px;letter-spacing:3px;color:#987643;font-weight:700}
-h1{font:700 clamp(30px,5vw,48px)/1.15 "Playfair Display",serif;margin:14px 0 10px}
-.lead{margin:0 auto 34px;max-width:560px;color:var(--muted);font-size:14px;line-height:1.8}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left}
-.choice{display:flex;flex-direction:column;min-height:270px;padding:28px;border:1px solid #e1e4dd;border-radius:15px;background:#fff;box-shadow:0 12px 32px #172f380c;transition:transform .2s,border-color .2s,box-shadow .2s}
-.choice:hover,.choice:focus-visible{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 18px 38px #172f3818;outline:0}
-.mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:10px;color:#987643;font:700 17px "Playfair Display",serif}
-.choice h2{font:700 24px "Playfair Display",serif;margin:24px 0 8px}
-.choice p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 24px}
+:root{--ink:#172f38;--deep:#102b36;--gold:#d2b27a;--muted:#718087}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#f4f2ec;color:var(--ink);font-family:"DM Sans",sans-serif}
+.hero{min-height:470px;position:relative;display:flex;align-items:center;justify-content:center;padding:70px 22px 105px;text-align:center;color:#fff;background-image:linear-gradient(90deg,rgba(8,27,34,.72),rgba(8,27,34,.42)),url("https://upload.wikimedia.org/wikipedia/commons/a/a6/Green_dome%2C_Masjid_e_Nabawi%2C_Medina%2C_KSA.jpg");background-position:center 47%;background-size:cover;background-color:#183b43}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:115px;background:linear-gradient(transparent,#f4f2ec);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.kicker{display:inline-block;font-size:10px;letter-spacing:3px;color:#f0d6a6;font-weight:700}
+h1{font:700 clamp(34px,5.5vw,58px)/1.13 "Playfair Display",serif;margin:17px 0 13px;text-shadow:0 3px 18px #0006}
+.lead{margin:0 auto;max-width:590px;color:#f0f2ef;font-size:14px;line-height:1.9;text-shadow:0 2px 10px #0007}
+main{width:min(1000px,100%);margin:-76px auto 0;padding:0 22px 24px;position:relative;z-index:2}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.choice{display:flex;flex-direction:column;min-height:240px;padding:28px;border:1px solid #e5e1d7;border-radius:14px;background:rgba(255,255,255,.97);box-shadow:0 16px 42px #172f3818;transition:transform .2s,border-color .2s,box-shadow .2s}
+.choice:hover,.choice:focus-visible{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 20px 45px #172f3825;outline:0}
+.mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:10px;color:#987643;font:700 17px "Playfair Display",serif;background:#fbf8f1}
+.choice h2{font:700 24px "Playfair Display",serif;margin:20px 0 8px}
+.choice p{color:var(--muted);font-size:13px;line-height:1.75;margin:0 0 22px}
 .open{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:15px;border-top:1px solid #eceee9;color:#8a6938;font-size:12px;font-weight:700}
-footer{margin-top:30px;color:#8a9491;font-size:11px}
-@media(max-width:620px){main{padding:22px 15px}.choices{grid-template-columns:1fr;gap:14px}.choice{min-height:220px;padding:22px}.choice h2{margin-top:18px}}
+footer{padding:10px 20px 24px;text-align:center;color:#89928e;font-size:10px;line-height:1.8}
+footer a{color:#7d704f;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:620px){.hero{min-height:410px;padding:58px 20px 100px;background-position:53% center}.hero:after{height:95px}main{margin-top:-62px;padding:0 15px 18px}.choices{grid-template-columns:1fr;gap:14px}.choice{min-height:205px;padding:22px}.choice h2{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body><main><div class="wrap">
-<span class="kicker">PERJALANAN MENUJU TANAH SUCI</span>
-<h1>Pilih Katalog Umroh</h1>
-<p class="lead">Silakan pilih katalog biro perjalanan yang ingin Anda lihat. Setiap katalog memiliki informasi paket, harga, dan jadwal masing-masing.</p>
-<div class="choices">
-<a class="choice" href="darul-haramain.html"><span class="mark">DH</span><h2>DARUL HAROMAIN</h2><p>Lihat pilihan paket, fasilitas, harga, dan jadwal keberangkatan Darul Haromain.</p><span class="open">Buka Katalog <span>→</span></span></a>
-<a class="choice" href="rohman-umroh.html"><span class="mark">RU</span><h2>ROHMAN UMROH</h2><p>Lihat pilihan paket, fasilitas, harga, dan jadwal keberangkatan Rohman Umroh.</p><span class="open">Buka Katalog <span>→</span></span></a>
-</div><footer>© <span id="year"></span> Katalog Perjalanan Umroh</footer>
-</div></main><script>document.getElementById("year").textContent=new Date().getFullYear();</script></body>
+<body>
+<section class="hero" aria-label="Masjid Nabawi di Madinah">
+ <div class="hero-content">
+  <span class="kicker">PERJALANAN MENUJU TANAH SUCI</span>
+  <h1>Wujudkan Perjalanan Ibadah Anda</h1>
+  <p class="lead">Temukan pilihan paket umroh yang sesuai dengan kebutuhan perjalanan Anda. Silakan pilih katalog layanan di bawah ini.</p>
+ </div>
+</section>
+<main>
+ <div class="choices">
+  <a class="choice" href="darul-haramain.html">
+   <span class="mark" aria-hidden="true">DH</span>
+   <h2>DARUL HAROMAIN</h2>
+   <p>Lihat pilihan paket, fasilitas, harga, dan jadwal keberangkatan Darul Haromain.</p>
+   <span class="open">Buka Katalog <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="choice" href="rohman-umroh.html">
+   <span class="mark" aria-hidden="true">RU</span>
+   <h2>ROHMAN UMROH</h2>
+   <p>Lihat pilihan paket, fasilitas, harga, dan jadwal keberangkatan Rohman Umroh.</p>
+   <span class="open">Buka Katalog <span aria-hidden="true">→</span></span>
+  </a>
+ </div>
+</main>
+<footer>© <span id="year"></span> Katalog Perjalanan Umroh · Foto Masjid Nabawi oleh Syed Wali Peeran, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
 </html>
