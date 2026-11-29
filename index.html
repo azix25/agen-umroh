@@ -33,7 +33,23 @@ main{width:min(1050px,100%);margin:-86px auto 0;padding:0 24px 38px;position:rel
 .section-heading h2{font:600 clamp(24px,3vw,30px) "Playfair Display",serif;margin:8px 0 0;color:var(--navy)}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .choice{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:275px;padding:29px 30px 25px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:0 12px 34px rgba(23,47,56,.075);text-decoration:none;color:inherit;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.choice:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+.choice:before{content:"";position:absolute;top:0;left:0;right:0;height:4px}
+.choice-darul{--brand:#245847;--brand-soft:#e8f0eb;--brand-line:#b8cdbf;--brand-accent:#b18a4f;--brand-pale:#f7f5ed}
+.choice-darul:before{background:linear-gradient(90deg,#245847,#c5a66b)}
+.choice-rohman{--brand:#294c78;--brand-soft:#eaf0f7;--brand-line:#bdcce0;--brand-accent:#a97850;--brand-pale:#f3f6fa}
+.choice-rohman:before{background:linear-gradient(90deg,#294c78,#8da8c9)}
+.choice-darul:hover{border-color:#b8cdbf}
+.choice-rohman:hover{border-color:#bdcce0}
+.choice-darul .mark{border-color:#b8cdbf;color:#245847;background:#f0f5f1}
+.choice-rohman .mark{border-color:#bdcce0;color:#294c78;background:#f0f4f9}
+.choice-darul .tag{color:#376b56}
+.choice-rohman .tag{color:#45658e}
+.choice-darul h3{color:#245847}
+.choice-rohman h3{color:#294c78}
+.choice-darul .open{color:#376b56;border-color:#e3ebe5}
+.choice-rohman .open{color:#45658e;border-color:#e3e9f0}
+.choice-darul .arrow{background:#245847}
+.choice-rohman .arrow{background:#294c78}
 .choice:hover{transform:translateY(-4px);border-color:#d3bf9a;box-shadow:0 18px 40px rgba(23,47,56,.12)}
 .choice:focus-visible{outline:3px solid rgba(201,166,107,.7);outline-offset:4px}
 .choice-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -94,13 +110,13 @@ footer a{color:#7d704f;text-decoration:underline;text-underline-offset:2px}
   <h2>Temukan Perjalanan Anda</h2>
  </div>
  <div class="choices">
-  <a class="choice" href="darul-haramain.html">
+  <a class="choice choice-darul" href="darul-haramain.html">
    <div class="choice-top"><span class="mark" aria-hidden="true">DH</span><span class="tag">KATALOG PERJALANAN</span></div>
    <h3>DARUL HAROMAIN</h3>
    <p>Lihat pilihan paket, fasilitas, harga, dan jadwal keberangkatan Darul Haromain.</p>
    <span class="open">Jelajahi Katalog <span class="arrow" aria-hidden="true">→</span></span>
   </a>
-  <a class="choice" href="rohman-umroh.html">
+  <a class="choice choice-rohman" href="rohman-umroh.html">
    <div class="choice-top"><span class="mark" aria-hidden="true">RU</span><span class="tag">KATALOG PERJALANAN</span></div>
    <h3>ROHMAN UMROH</h3>
    <p>Lihat pilihan paket, fasilitas, harga, dan jadwal keberangkatan Rohman Umroh.</p>
