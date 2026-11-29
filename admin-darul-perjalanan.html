@@ -9,8 +9,6 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261129-sync1">
 <style>
-.catalog-control{display:none!important}
-
 :root{--admin-ink:#172f38;--admin-deep:#102b36;--admin-gold:#c9a66b;--admin-muted:#718087;--admin-line:#e5e8e4;--admin-bg:#f4f5f2}
 .admin-page{min-height:100vh;background:var(--admin-bg);padding:30px 18px 56px;color:var(--admin-ink)}
 .admin-wrap{max-width:980px;margin:0 auto}
@@ -31,10 +29,6 @@
 .upload-row input{font-size:12px;padding:10px}
 .admin-hidden{display:none!important}
 .package-editor{display:grid;gap:14px;margin-top:18px}
-.package-edit-row{border:1px solid var(--admin-line);border-radius:9px;padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:#fbfcfa}.package-edit-row label{display:block;min-width:0}.package-edit-row input[type=checkbox]{width:20px;height:20px;margin:10px 0;accent-color:#6f9f2d}
-.package-edit-row h3{grid-column:1/-1;margin:0;color:var(--admin-ink);font-size:15px}
-.package-edit-row input{display:block}.package-edit-row input[type=checkbox]{width:20px;height:20px;margin:10px 0;accent-color:#6f9f2d}
-.package-edit-row button{justify-self:start}
 .admin-status{font-size:12px;margin-top:14px;color:#9a7138;min-height:18px;line-height:1.6}
 .preview-error{display:block;color:#9b3d35;font-size:11px;line-height:1.5;margin-top:4px}
 .admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
@@ -101,11 +95,11 @@ body.package-modal-open{overflow:hidden}
 }
 
 
-.catalog-control{display:grid;gap:7px;margin-top:16px;color:#263b41;font-size:12px;font-weight:700;max-width:320px}.catalog-control select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #d6ddd6;border-radius:7px;background:#fff;color:#243c43;font:600 13px "DM Sans",sans-serif}.active-catalog-note{margin:9px 0 0!important}.package-modal-field select.package-choice-select{width:100%;min-height:48px;padding:11px 38px 11px 12px;border:1px solid #d6ddd6;border-radius:7px;background:#fff;color:#243c43;font:500 14px "DM Sans",sans-serif}.package-modal-field input.package-choice-custom[hidden]{display:none!important}
+.package-modal-field select.package-choice-select{width:100%;min-height:48px;padding:11px 38px 11px 12px;border:1px solid #d6ddd6;border-radius:7px;background:#fff;color:#243c43;font:500 14px "DM Sans",sans-serif}.package-modal-field input.package-choice-custom[hidden]{display:none!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js" defer></script>
 <script src="js/admin.js?v=20261129-separated1" defer></script>
-</head><body data-catalog="darul"><main class="admin-page admin-images-page"><div class="admin-wrap">
+</head><body data-catalog="darul" data-admin-view="packages"><main class="admin-page admin-images-page"><div class="admin-wrap">
 <header class="admin-topbar"><a class="brand admin-brand" href="admin-darul.html"><span class="brand-mark">DH</span><span><strong>ADMIN DARUL HAROMAIN</strong><small>PENGELOLAAN KATALOG DARUL HAROMAIN</small></span></a><div class="admin-top-actions"><a class="admin-back" href="admin-darul.html">← Kembali Admin Darul</a></div></header>
 <section class="admin-card" id="login-panel">
 <h1>Login Admin DARUL HAROMAIN</h1>
@@ -118,5 +112,5 @@ body.package-modal-open{overflow:hidden}
 </section><section class="admin-card admin-hidden" id="dashboard">
 <div class="admin-section-head"><div><h1>Kelola Perjalanan DARUL HAROMAIN</h1><p>Atur paket perjalanan khusus katalog Darul Haromain. Data dan foto tetap tersimpan terpisah dari katalog Rohman Umroh.</p></div><button class="admin-btn" id="logout-button" type="button">Keluar</button></div>
 <nav class="admin-nav" aria-label="Menu administrasi"><a class="images-link" href="admin-darul.html#images-panel">▧ Gambar &amp; Logo</a><a class="packages-link active" href="#packages-panel">▤ Kelola Perjalanan</a></nav>
-<div id="upload-grid" class="admin-hidden"></div><div id="admin-status" class="admin-hidden"></div>
+
 <section class="admin-card packages-panel" id="packages-panel"><div class="admin-section-head"><div><h2>Kelola Perjalanan</h2><p>Atur nama perjalanan, nama paket, harga QUAD, TRIPLE, DOUBLE, hotel, maskapai, jadwal, dan jumlah kolom paket.</p></div><span class="admin-section-icon" aria-hidden="true">▤</span></div><div class="admin-tip">Data paket dan foto tersimpan khusus untuk katalog DARUL HAROMAIN.</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px"><button class="admin-btn gold" id="add-package-button" type="button">＋ Tambah Kolom Paket</button></div><div id="package-editor" class="package-editor"></div><div class="admin-status" id="package-status" role="status"></div></section></section></div></main></body></html>
