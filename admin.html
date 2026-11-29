@@ -1,1 +1,68 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=admin-darul.html"><title>Admin Darul Haromain</title><script>location.replace("admin-darul.html");</script></head><body><p>Membuka <a href="admin-darul.html">Admin Darul Haromain</a>…</p></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#102b36">
+<title>Panel Admin | Darul Haromain &amp; Rohman Umroh</title>
+<style>
+:root{color-scheme:light;--ink:#172f38;--deep:#102b36;--gold:#c9a66b;--line:#e5e8e4;--muted:#718087;--bg:#f2f4f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+.shell{max-width:1240px;margin:0 auto;padding:22px 18px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 5px 20px #172f3808}
+.brand{display:flex;align-items:center;gap:12px}.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:9px;background:var(--deep);color:#fff;font-weight:800}
+.brand strong{display:block;font-size:14px;letter-spacing:.7px}.brand small{display:block;margin-top:4px;color:var(--muted);font-size:10px;letter-spacing:1.2px}
+.back{color:#886b3d;font-size:12px;font-weight:700;text-decoration:none}
+.intro{padding:22px 4px 14px}.intro h1{margin:0 0 7px;font-size:clamp(24px,4vw,32px)}.intro p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.switcher{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+.switcher button{min-height:46px;padding:12px 18px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#52646a;font-size:13px;font-weight:700;cursor:pointer}
+.switcher button[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.frame-wrap{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 5px 20px #172f3808}
+.admin-frame{display:block;width:100%;height:calc(100vh - 245px);min-height:680px;border:0;background:#f4f5f2}
+.help{margin:12px 2px 0;color:var(--muted);font-size:11px;line-height:1.6}
+@media(max-width:640px){.shell{padding:12px 10px 20px}.top{padding:14px}.brand strong{font-size:12px}.brand small{font-size:9px}.intro{padding:18px 3px 12px}.switcher{display:grid;grid-template-columns:1fr 1fr;gap:7px}.switcher button{padding:10px 8px;font-size:11px}.admin-frame{height:calc(100vh - 260px);min-height:650px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top">
+<div class="brand"><span class="mark" aria-hidden="true">AU</span><span><strong>PANEL ADMIN AGEN UMROH</strong><small>DARUL HAROMAIN &amp; ROHMAN UMROH</small></span></div>
+<a class="back" href="index.html">← Kembali ke Website</a>
+</header>
+<section class="intro">
+<h1>Pengelolaan Katalog</h1>
+<p>Pilih admin yang ingin dikelola. Setiap admin hanya mengubah katalog, paket, dan gambar miliknya sendiri.</p>
+</section>
+<nav class="switcher" aria-label="Pilih panel admin">
+<button type="button" data-admin="darul" aria-pressed="true">Admin Darul Haromain</button>
+<button type="button" data-admin="rohman" aria-pressed="false">Admin Rohman Umroh</button>
+</nav>
+<section class="frame-wrap" aria-label="Panel pengelolaan terpilih">
+<iframe class="admin-frame" id="admin-frame" title="Panel Admin Darul Haromain" src="admin-darul.html" loading="eager"></iframe>
+</section>
+<p class="help">Panel admin dibuka di dalam halaman ini. Jika halaman belum tampil, periksa koneksi internet lalu muat ulang.</p>
+</main>
+<script>
+(function(){
+  const frame=document.getElementById("admin-frame");
+  const buttons=Array.from(document.querySelectorAll("[data-admin]"));
+  const panels={
+    darul:{src:"admin-darul.html",title:"Panel Admin Darul Haromain"},
+    rohman:{src:"admin-rohman.html",title:"Panel Admin Rohman Umroh"}
+  };
+  buttons.forEach(function(button){
+    button.addEventListener("click",function(){
+      const key=button.getAttribute("data-admin");
+      const panel=panels[key];
+      if(!panel)return;
+      buttons.forEach(function(item){item.setAttribute("aria-pressed",String(item===button));});
+      frame.title=panel.title;
+      if(frame.getAttribute("src")!==panel.src)frame.setAttribute("src",panel.src);
+    });
+  });
+})();
+</script>
+</body>
+</html>
