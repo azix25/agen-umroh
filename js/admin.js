@@ -1,5 +1,6 @@
 (async()=>{const URL="https://nqwqlhcwiwprsbcdadhy.supabase.co",KEY="sb_publishable_HSLy26SUHWwpow0smZrB2Q_sNchYRDx",$=id=>document.getElementById(id);let ACTIVE_CATALOG="darul",BUCKET="darul-haramain-images",PACKAGE_TABLE="package_details";async function ensureSupabase(){if(window.supabase?.createClient)return true;for(const src of ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js","https://unpkg.com/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"]){const ok=await new Promise(resolve=>{const s=document.createElement("script");s.src=src;s.onload=()=>resolve(true);s.onerror=()=>resolve(false);document.head.appendChild(s)});if(ok&&window.supabase?.createClient)return true}return false}if(!await ensureSupabase()){const n=$("login-status");if(n)n.textContent="Layanan login belum termuat. Periksa koneksi lalu muat ulang.";return}const client=window.supabase.createClient(URL,KEY),fixedAssets=[{path:"logo-main",title:"Logo Website"},{path:"schedule-main",title:"Gambar Jadwal Keberangkatan"}];let packageRows=[];
 async function setCatalog(value){
+ $("package-edit-modal")?._close?.();
  ACTIVE_CATALOG=value==="rohman"?"rohman":"darul";
  BUCKET=ACTIVE_CATALOG==="rohman"?"rohman-umroh-images":"darul-haramain-images";
  PACKAGE_TABLE=ACTIVE_CATALOG==="rohman"?"rohman_package_details":"package_details";
