@@ -5,64 +5,87 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b36">
 <meta name="description" content="Pilih katalog perjalanan umroh Darul Haromain atau Rohman Umroh.">
-<title>Katalog Umroh | Pilih Layanan</title>
+<title>Katalog Umroh | Darul Haromain &amp; Rohman Umroh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#172f38;--deep:#102b36;--gold:#c9a66b;--muted:#718087;--paper:#f4f3ee;--line:#e5e7e1}
+:root{--navy:#102b36;--navy-soft:#1c414a;--gold:#c8a66d;--gold-light:#ead9b7;--ink:#20363c;--muted:#687a7d;--paper:#f5f4ef;--line:#e6e5dd}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
-.hero{min-height:530px;position:relative;display:flex;align-items:center;justify-content:center;padding:90px 22px 125px;text-align:center;color:#fff;background-image:linear-gradient(105deg,rgba(7,25,32,.78),rgba(8,30,36,.48)),url("https://upload.wikimedia.org/wikipedia/commons/a/a6/Green_dome%2C_Masjid_e_Nabawi%2C_Medina%2C_KSA.jpg");background-position:center 47%;background-size:cover;background-color:#183b43}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,24,30,.24),transparent 45%);pointer-events:none}
-.hero:after{content:"";position:absolute;inset:auto 0 0;height:145px;background:linear-gradient(transparent,var(--paper));pointer-events:none}
-.hero-content{position:relative;z-index:1;max-width:780px}
-.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:10px;letter-spacing:3px;color:#f0d6a6;font-weight:700}
-.eyebrow:before,.eyebrow:after{content:"";width:28px;height:1px;background:#d9bd8a}
-h1{font:700 clamp(36px,6vw,62px)/1.12 "Playfair Display",serif;margin:20px 0 16px;text-shadow:0 3px 18px #0006}
-.lead{margin:0 auto;max-width:590px;color:#f2f3ef;font-size:14px;line-height:1.9;text-shadow:0 2px 10px #0007}
-main{width:min(1040px,100%);margin:-92px auto 0;padding:0 22px 34px;position:relative;z-index:2}
-.section-heading{text-align:center;margin:0 0 24px}
-.section-heading span{font-size:10px;font-weight:700;letter-spacing:2px;color:#927347}
-.section-heading h2{font:600 clamp(24px,3vw,30px) "Playfair Display",serif;margin:8px 0 0;color:var(--ink)}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
+.site-header{position:absolute;top:0;left:0;right:0;z-index:5;padding:22px clamp(18px,5vw,64px);display:flex;align-items:center;justify-content:space-between;color:#fff}
+.site-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+.brand-symbol{width:39px;height:39px;display:grid;place-items:center;border:1px solid rgba(234,217,183,.8);border-radius:50%;color:#f0d9ad;font:600 16px "Playfair Display",serif}
+.brand-copy{font-size:10px;line-height:1.5;letter-spacing:1.8px;font-weight:700}
+.header-note{font-size:10px;letter-spacing:1.5px;color:#eee4d2}
+.hero{min-height:540px;position:relative;display:flex;align-items:center;justify-content:center;padding:112px 22px 145px;text-align:center;color:#fff;background-image:linear-gradient(105deg,rgba(7,25,32,.78),rgba(8,30,36,.48)),url("https://upload.wikimedia.org/wikipedia/commons/a/a6/Green_dome%2C_Masjid_e_Nabawi%2C_Medina%2C_KSA.jpg");background-position:center 47%;background-size:cover;background-color:#183b43}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,24,30,.34),transparent 55%);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:125px;background:linear-gradient(transparent,var(--paper));pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:13px;font-size:10px;letter-spacing:3px;color:#f0d6a6;font-weight:700}
+.eyebrow:before,.eyebrow:after{content:"";width:25px;height:1px;background:#d9bd8a}
+h1{font:700 clamp(36px,5.8vw,60px)/1.12 "Playfair Display",serif;margin:20px 0 16px;text-shadow:0 3px 18px #0006}
+.lead{margin:0 auto;max-width:570px;color:#f2f3ef;font-size:14px;line-height:1.9;text-shadow:0 2px 10px #0007}
+main{width:min(1050px,100%);margin:-86px auto 0;padding:0 24px 38px;position:relative;z-index:2}
+.section-heading{text-align:center;margin:0 0 25px}
+.section-heading span{font-size:9px;font-weight:700;letter-spacing:2.6px;color:#927347}
+.section-heading h2{font:600 clamp(24px,3vw,30px) "Playfair Display",serif;margin:8px 0 0;color:var(--navy)}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.choice{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:280px;padding:30px;border:1px solid #e4e3dc;border-radius:16px;background:rgba(255,255,255,.98);box-shadow:0 16px 42px rgba(23,47,56,.11);text-decoration:none;color:inherit;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-.choice:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),#ead9b7)}
-.choice:hover,.choice:focus-visible{transform:translateY(-5px);border-color:#cbb487;box-shadow:0 22px 48px rgba(23,47,56,.16);outline:none}
-.choice:focus-visible{outline:3px solid rgba(201,166,107,.6);outline-offset:3px}
-.choice-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.mark{width:54px;height:54px;display:grid;place-items:center;border:1px solid #d8c49e;border-radius:13px;color:#927347;font:700 18px "Playfair Display",serif;background:#fbf8f1}
-.tag{padding:7px 10px;border-radius:30px;background:#f5f2e9;color:#8b7047;font-size:9px;font-weight:700;letter-spacing:1px}
-.choice h3{font:700 25px "Playfair Display",serif;margin:23px 0 9px;letter-spacing:.2px}
-.choice p{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 25px;max-width:390px}
-.open{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:17px;border-top:1px solid #eceee9;color:#896b3d;font-size:12px;font-weight:700}
-.arrow{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--deep);color:#fff;font-size:17px;transition:transform .2s}
+.choice{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:275px;padding:29px 30px 25px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:0 12px 34px rgba(23,47,56,.075);text-decoration:none;color:inherit;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.choice:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+.choice:hover{transform:translateY(-4px);border-color:#d3bf9a;box-shadow:0 18px 40px rgba(23,47,56,.12)}
+.choice:focus-visible{outline:3px solid rgba(201,166,107,.7);outline-offset:4px}
+.choice-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid #d8c49e;border-radius:50%;color:#927347;font:700 16px "Playfair Display",serif;background:#fbf8f1}
+.tag{font-size:9px;font-weight:700;letter-spacing:1.4px;color:#8b7047}
+.choice h3{font:700 25px "Playfair Display",serif;margin:22px 0 9px;letter-spacing:.15px;color:var(--navy)}
+.choice p{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 23px;max-width:390px}
+.open{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:15px;border-top:1px solid #eceee9;color:#896b3d;font-size:12px;font-weight:700}
+.arrow{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--navy);color:#fff;font-size:17px;transition:transform .2s}
 .choice:hover .arrow{transform:translateX(3px)}
-.note{margin:22px auto 0;text-align:center;color:#7d8986;font-size:11px;line-height:1.7}
-footer{padding:8px 20px 24px;text-align:center;color:#89928e;font-size:10px;line-height:1.8}
+.assurance{display:flex;align-items:center;justify-content:center;gap:10px;margin:23px auto 0;color:#788582;font-size:11px;text-align:center;line-height:1.7}
+.assurance:before,.assurance:after{content:"";width:24px;height:1px;background:#d8d8cf}
+footer{padding:8px 20px 25px;text-align:center;color:#89928e;font-size:10px;line-height:1.8}
 footer a{color:#7d704f;text-decoration:underline;text-underline-offset:2px}
-@media(max-width:620px){
- .hero{min-height:440px;padding:65px 20px 112px;background-position:53% center}
- .hero:after{height:112px}
- h1{font-size:clamp(34px,10vw,45px);margin:17px 0 13px}
+@media(max-width:640px){
+ .site-header{padding:15px 17px}
+ .brand-symbol{width:35px;height:35px;font-size:14px}
+ .brand-copy{font-size:9px;letter-spacing:1.2px}
+ .header-note{font-size:8px;letter-spacing:1px}
+ .hero{min-height:455px;padding:96px 20px 118px;background-position:53% center}
+ .hero:after{height:105px}
+ .eyebrow{font-size:9px;letter-spacing:2px;gap:8px}
+ .eyebrow:before,.eyebrow:after{width:16px}
+ h1{font-size:clamp(34px,9.5vw,45px);margin:17px 0 13px}
  .lead{font-size:13px;line-height:1.8}
- main{margin-top:-76px;padding:0 15px 24px}
+ main{margin-top:-72px;padding:0 15px 27px}
  .section-heading{margin-bottom:17px}
- .choices{grid-template-columns:1fr;gap:14px}
- .choice{min-height:230px;padding:23px;border-radius:14px}
- .choice h3{font-size:23px;margin-top:18px}
- .mark{width:49px;height:49px}
+ .section-heading span{font-size:9px}
+ .choices{grid-template-columns:1fr;gap:13px}
+ .choice{min-height:218px;padding:22px 21px 19px;border-radius:12px}
+ .choice h3{font-size:23px;margin:17px 0 7px}
+ .choice p{font-size:12px;line-height:1.75;margin-bottom:18px}
+ .mark{width:44px;height:44px;font-size:15px}
+ .tag{font-size:8px;letter-spacing:1px}
+ .assurance{margin-top:17px;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<header class="site-header">
+ <a class="site-brand" href="index.html" aria-label="Beranda katalog umroh">
+  <span class="brand-symbol" aria-hidden="true">م</span>
+  <span class="brand-copy">KATALOG<br>PERJALANAN UMROH</span>
+ </a>
+ <span class="header-note">DARUL HAROMAIN&nbsp; · &nbsp;ROHMAN UMROH</span>
+</header>
 <section class="hero" aria-label="Masjid Nabawi di Madinah">
  <div class="hero-content">
   <span class="eyebrow">PERJALANAN MENUJU TANAH SUCI</span>
   <h1>Wujudkan Perjalanan Ibadah Anda</h1>
-  <p class="lead">Temukan pilihan paket umroh yang sesuai dengan kebutuhan perjalanan Anda. Pilih salah satu katalog untuk melihat paket dan informasi keberangkatan.</p>
+  <p class="lead">Temukan pilihan paket umroh yang sesuai dengan kebutuhan perjalanan Anda. Pilih katalog untuk melihat informasi paket dan jadwal keberangkatan.</p>
  </div>
 </section>
 <main>
@@ -84,7 +107,7 @@ footer a{color:#7d704f;text-decoration:underline;text-underline-offset:2px}
    <span class="open">Jelajahi Katalog <span class="arrow" aria-hidden="true">→</span></span>
   </a>
  </div>
- <p class="note">Pilih katalog untuk melihat detail paket dan informasi perjalanan lebih lanjut.</p>
+ <p class="assurance">Pilih katalog untuk melihat detail perjalanan dan informasi selengkapnya.</p>
 </main>
 <footer>© <span id="year"></span> Katalog Perjalanan Umroh · Foto Masjid Nabawi oleh Syed Wali Peeran, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></footer>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
