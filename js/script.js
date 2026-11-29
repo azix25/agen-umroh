@@ -169,9 +169,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   const parseRoomPrice = (raw) => {
     if (raw === null || raw === undefined || raw === "") return null;
     const source = String(raw).trim();
-    if (!/^(?:rp\\s*)?[0-9][0-9.,\\s]*(?:\\s*(?:jt|juta))?$/i.test(source)) return null;
+    if (!/^(?:rp\s*)?[0-9][0-9.,\s]*(?:\s*(?:jt|juta))?$/i.test(source)) return null;
     const isMillion = /(?:jt|juta)$/i.test(source);
-    let numberText = source.replace(/^rp\\s*/i, "").replace(/\\s*(?:jt|juta)$/i, "").replace(/\\s/g, "");
+    let numberText = source.replace(/^rp\s*/i, "").replace(/\s*(?:jt|juta)$/i, "").replace(/\s/g, "");
     if (numberText.includes(",") && numberText.includes(".")) numberText = numberText.replace(/\\./g, "").replace(",", ".");
     else if (isMillion) numberText = numberText.replace(",", ".");
     else numberText = numberText.replace(/[.,]/g, "");
