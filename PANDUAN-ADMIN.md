@@ -1,50 +1,35 @@
-# Panduan Admin DARUL HAROMAIN
+# Panduan Admin DARUL HAROMAIN & HARAMAINKU
 
 Website utama: https://darulharomain.id  
-Halaman utama admin: https://darulharomain.id/admin.html  
-Admin Darul (gambar & logo): https://darulharomain.id/admin-darul.html  
-Admin Darul (kelola perjalanan): https://darulharomain.id/admin-darul-perjalanan.html  
-Admin Rohman: https://darulharomain.id/admin-rohman.html
+Halaman utama admin: https://darulharomain.id/admin.html
 
-## 1. Akun administrator
-1. Buat akun admin melalui Supabase Dashboard → Authentication → Users.
-2. Salin User UID akun tersebut.
-3. Daftarkan UID pada tabel privat `private.darul_haramain_admins` melalui SQL Editor:
+## 1. Halaman admin
+- `admin.html` adalah halaman pemilih panel Darul Haromain atau Haramainku.
+- `admin-darul.html` mengelola logo, gambar jadwal, dan foto paket Darul Haromain.
+- `admin-darul-perjalanan.html` mengelola paket, harga QUAD/TRIPLE/DOUBLE, jadwal, fasilitas, tambah/reset/hapus paket Darul Haromain.
+- `admin-rohman.html` mengelola logo, gambar jadwal, dan foto paket Haramainku.
+- `admin-haramainku-perjalanan.html` mengelola paket, harga QUAD/TRIPLE/DOUBLE, jadwal, fasilitas, tambah/reset/hapus paket Haramainku.
+- `admin-perjalanan.html` tetap menjadi pengalihan untuk tautan lama menuju `admin-darul-perjalanan.html`.
 
-```sql
-insert into private.darul_haramain_admins (user_id)
-values ('GANTI_DENGAN_USER_UID_ADMIN')
-on conflict (user_id) do nothing;
-```
+## 2. Pemisahan data katalog
+Data paket dan gambar kedua katalog disimpan terpisah:
+- Darul Haromain: tabel `public.package_details`, bucket Storage `darul-haramain-images`.
+- Haramainku: tabel `public.rohman_package_details`, bucket Storage `rohman-umroh-images`.
+- Nama aset gambar: `logo-main`, `schedule-main`, dan `package-<nomor>` di bucket masing-masing.
+- Kode bersama `js/admin.js` dan `js/script.js` memilih tabel serta bucket berdasarkan atribut `data-catalog`. Jangan menghapus atau mengganti atribut ini tanpa menyesuaikan seluruh halaman terkait.
 
-Jangan aktifkan pendaftaran publik untuk pengunjung. Gunakan password kuat dan jangan membagikan akun administrator.
+## 3. Akun administrator dan batas izin
+1. Buat akun melalui Supabase Dashboard → Authentication → Users.
+2. Login dilakukan melalui Edge Function `admin-login`; izin admin diperiksa melalui RPC `is_darul_haramain_admin`.
+3. **Catatan audit:** saat panduan ini diperbarui, kedua katalog masih menggunakan satu daftar UID admin yang sama, yaitu `private.darul_haramain_admins`. Data paket dan bucket sudah terpisah, tetapi hak akses admin Darul dan Haramainku belum dipisahkan per akun. Untuk membuat dua admin dengan izin yang benar-benar terpisah, diperlukan tabel/RPC dan kebijakan RLS/Storage khusus Haramainku serta pendaftaran UID admin Haramainku.
+4. Jangan aktifkan pendaftaran publik untuk pengunjung. Jangan pernah memasukkan `service_role` atau secret key ke HTML, JavaScript, atau repository. Kunci publishable boleh digunakan pada frontend.
+5. Akses tulis/hapus harus tetap dibatasi oleh RLS dan pemeriksaan admin di sisi server/database.
 
-## 2. Login dan pengelolaan konten
-- Masuk melalui salah satu halaman admin dengan akun yang telah diberi izin.
-- `admin.html` adalah halaman utama untuk memilih panel Darul Haromain atau Haramainku.
-- `admin-darul.html` mengelola logo utama, gambar jadwal, dan foto paket Darul Haromain.
-- `admin-darul-perjalanan.html` mengelola paket, harga QUAD/TRIPLE/DOUBLE, jadwal, fasilitas, tambah paket, reset tulisan/harga, dan hapus paket Darul Haromain.
-- `admin-rohman.html` mengelola gambar, logo, dan paket khusus Haramainku.
-- `admin-perjalanan.html` tetap tersedia sebagai pengalihan untuk tautan lama menuju `admin-darul-perjalanan.html`.
-- Reset data paket hanya mengosongkan tulisan dan harga; foto paket tetap tersimpan.
-- Hapus paket menghapus baris paket dari tabel `package_details` dan mencoba menghapus foto terkait dari Storage.
-- Foto diterima dalam format JPG, PNG, atau WEBP dengan ukuran maksimal 10 MB.
+## 4. Pengelolaan gambar dan paket
+- Foto diterima dalam format JPG, PNG, atau WEBP maksimal 10 MB.
 - Paket dapat ditambah hingga batas 30 nomor paket.
+- Reset data paket hanya mengosongkan tulisan dan harga; foto paket tetap tersimpan.
+- Hapus paket menghapus baris pada tabel katalog terkait dan mencoba menghapus foto dengan nomor paket yang sama dari bucket katalog tersebut.
 
-## 3. Penyimpanan gambar
-Gambar disimpan di Supabase Storage pada bucket `darul-haramain-images`:
-- `logo-main` untuk logo website.
-- `schedule-main` untuk gambar jadwal.
-- `package-<nomor>` untuk foto masing-masing paket.
-
-Setelah unggah atau perubahan data berhasil, halaman utama membaca data dan gambar dari Supabase. Jika perubahan belum terlihat, muat ulang halaman.
-
-## 4. Pemesanan dan PDF
+## 5. Pemesanan dan PDF
 Pengunjung memilih paket, mengisi jumlah Pax dan data pemesan, lalu membuat PDF ukuran A4. Website mengunduh PDF dan membuka WhatsApp dengan ringkasan pemesanan. Pengguna tetap perlu melampirkan PDF secara manual di WhatsApp karena tautan WhatsApp dari website tidak dapat menyertakan lampiran file secara otomatis.
-
-## 5. Catatan keamanan
-- Halaman admin tidak menyediakan pendaftaran akun publik.
-- Login dilakukan melalui endpoint Edge Function `admin-login`, lalu hak admin diperiksa dengan RPC `is_darul_haramain_admin`.
-- Kunci publishable di frontend memang dirancang untuk digunakan pada aplikasi publik.
-- Jangan pernah memasukkan `service_role` atau secret key ke HTML, JavaScript, atau repository.
-- Akses tulis dan hapus data/gambar harus tetap dibatasi oleh kebijakan RLS dan pemeriksaan admin di sisi server/database.
