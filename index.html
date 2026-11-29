@@ -63,6 +63,10 @@ main{width:min(1050px,100%);margin:-86px auto 0;padding:0 24px 38px;position:rel
 .assurance{display:flex;align-items:center;justify-content:center;gap:10px;margin:23px auto 0;color:#788582;font-size:11px;text-align:center;line-height:1.7}
 .assurance:before,.assurance:after{content:"";width:24px;height:1px;background:#d8d8cf}
 footer{padding:8px 20px 25px;text-align:center;color:#89928e;font-size:10px;line-height:1.8}
+.support-by{display:flex;flex-direction:column;align-items:center;gap:7px;margin:15px auto 0}
+.support-by-label{font-size:9px;letter-spacing:1.5px;text-transform:lowercase;color:#8b918c}
+.support-logos{display:flex;align-items:center;justify-content:center;gap:14px}
+.support-logos img{width:48px;height:48px;object-fit:contain;display:block;border-radius:7px}
 footer a{color:#7d704f;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:640px){
  .site-header{padding:15px 17px}
@@ -125,7 +129,7 @@ footer a{color:#7d704f;text-decoration:underline;text-underline-offset:2px}
  </div>
  <p class="assurance">Pilih katalog untuk melihat detail perjalanan dan informasi selengkapnya.</p>
 </main>
-<footer>© <span id="year"></span> Katalog Perjalanan Umroh · Foto Masjid Nabawi oleh Syed Wali Peeran, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></footer>
+<footer>© <span id="year"></span> Katalog Perjalanan Umroh · Foto Masjid Nabawi oleh Syed Wali Peeran, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a><div class="support-by"><span class="support-by-label">support by:</span><div class="support-logos"><img src="images/logo-haramain.jpg" alt="Haramain KU" loading="lazy"><img src="images/logo-darul-haromain.jpg" alt="PT Darul Haromain" loading="lazy"></div></div></footer>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 </body>
 </html>
