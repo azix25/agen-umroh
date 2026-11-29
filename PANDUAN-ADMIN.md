@@ -1,8 +1,10 @@
 # Panduan Admin DARUL HAROMAIN
 
 Website utama: https://darulharomain.id  
-Halaman admin gambar dan logo: https://darulharomain.id/admin.html  
-Halaman admin paket/perjalanan: https://darulharomain.id/admin-perjalanan.html
+Halaman utama admin: https://darulharomain.id/admin.html  
+Admin Darul (gambar & logo): https://darulharomain.id/admin-darul.html  
+Admin Darul (kelola perjalanan): https://darulharomain.id/admin-darul-perjalanan.html  
+Admin Rohman: https://darulharomain.id/admin-rohman.html
 
 ## 1. Akun administrator
 1. Buat akun admin melalui Supabase Dashboard → Authentication → Users.
@@ -19,8 +21,11 @@ Jangan aktifkan pendaftaran publik untuk pengunjung. Gunakan password kuat dan j
 
 ## 2. Login dan pengelolaan konten
 - Masuk melalui salah satu halaman admin dengan akun yang telah diberi izin.
-- `admin.html` mengelola logo utama, gambar jadwal, dan foto paket.
-- `admin-perjalanan.html` mengelola data paket, harga QUAD/TRIPLE/DOUBLE, jadwal, fasilitas, tambah paket, reset tulisan/harga, dan hapus paket.
+- `admin.html` adalah halaman utama untuk memilih panel Darul Haromain atau Rohman Umroh.
+- `admin-darul.html` mengelola logo utama, gambar jadwal, dan foto paket Darul Haromain.
+- `admin-darul-perjalanan.html` mengelola paket, harga QUAD/TRIPLE/DOUBLE, jadwal, fasilitas, tambah paket, reset tulisan/harga, dan hapus paket Darul Haromain.
+- `admin-rohman.html` mengelola gambar, logo, dan paket khusus Rohman Umroh.
+- `admin-perjalanan.html` tetap tersedia sebagai pengalihan untuk tautan lama menuju `admin-darul-perjalanan.html`.
 - Reset data paket hanya mengosongkan tulisan dan harga; foto paket tetap tersimpan.
 - Hapus paket menghapus baris paket dari tabel `package_details` dan mencoba menghapus foto terkait dari Storage.
 - Foto diterima dalam format JPG, PNG, atau WEBP dengan ukuran maksimal 10 MB.
@@ -39,7 +44,7 @@ Pengunjung memilih paket, mengisi jumlah Pax dan data pemesan, lalu membuat PDF 
 
 ## 5. Catatan keamanan
 - Halaman admin tidak menyediakan pendaftaran akun publik.
-- Login dilakukan melalui endpoint Edge Function `admin-login`, lalu hak admin diperiksa dengan RPC `is_darul_haram_admin`.
+- Login dilakukan melalui endpoint Edge Function `admin-login`, lalu hak admin diperiksa dengan RPC `is_darul_haramain_admin`.
 - Kunci publishable di frontend memang dirancang untuk digunakan pada aplikasi publik.
 - Jangan pernah memasukkan `service_role` atau secret key ke HTML, JavaScript, atau repository.
 - Akses tulis dan hapus data/gambar harus tetap dibatasi oleh kebijakan RLS dan pemeriksaan admin di sisi server/database.
