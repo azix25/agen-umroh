@@ -21,10 +21,10 @@ Jangan aktifkan pendaftaran publik untuk pengunjung. Gunakan password kuat dan j
 
 ## 2. Login dan pengelolaan konten
 - Masuk melalui salah satu halaman admin dengan akun yang telah diberi izin.
-- `admin.html` adalah halaman utama untuk memilih panel Darul Haromain atau Rohman Umroh.
+- `admin.html` adalah halaman utama untuk memilih panel Darul Haromain atau Haramainku.
 - `admin-darul.html` mengelola logo utama, gambar jadwal, dan foto paket Darul Haromain.
 - `admin-darul-perjalanan.html` mengelola paket, harga QUAD/TRIPLE/DOUBLE, jadwal, fasilitas, tambah paket, reset tulisan/harga, dan hapus paket Darul Haromain.
-- `admin-rohman.html` mengelola gambar, logo, dan paket khusus Rohman Umroh.
+- `admin-rohman.html` mengelola gambar, logo, dan paket khusus Haramainku.
 - `admin-perjalanan.html` tetap tersedia sebagai pengalihan untuk tautan lama menuju `admin-darul-perjalanan.html`.
 - Reset data paket hanya mengosongkan tulisan dan harga; foto paket tetap tersimpan.
 - Hapus paket menghapus baris paket dari tabel `package_details` dan mencoba menghapus foto terkait dari Storage.
