@@ -1,7 +1,9 @@
 document.addEventListener("DOMContentLoaded", async () => {
   const SUPABASE_URL = "https://nqwqlhcwiwprsbcdadhy.supabase.co";
   const SUPABASE_KEY = "sb_publishable_HSLy26SUHWwpow0smZrB2Q_sNchYRDx";
-  const BUCKET = "darul-haramain-images";
+  const CATALOG = document.body.dataset.catalog === "rohman" ? "rohman" : "darul";
+  const CATALOG_NAME = CATALOG === "rohman" ? "ROHMAN UMROH" : "DARUL HAROMAIN";
+  const BUCKET = CATALOG === "rohman" ? "rohman-umroh-images" : "darul-haramain-images";
 
   const menu = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".nav");
@@ -147,7 +149,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (!grid) return;
   grid.textContent = "Memuat paket perjalanan…";
   const { data, error } = await db
-    .from("package_details")
+    .from(CATALOG === "rohman" ? "rohman_package_details" : "package_details")
     .select("package_no, package_name, trip_name, price, quad_price, triple_price, double_price, departure_date, duration_days, makkah_hotel, madinah_hotel, airline, airport, available_seats, package_description, albaik_included, full_equipment")
     .order("package_no");
 
@@ -560,7 +562,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         doc.setTextColor(255, 255, 255);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(17);
-        doc.text("DARUL HAROMAIN", margin, 15);
+        doc.text(CATALOG_NAME, margin, 15);
         doc.setFont("helvetica", "normal");
         doc.setFontSize(9);
         doc.text("RINCIAN PEMESANAN PAKET UMROH & HAJI", margin, 23);
