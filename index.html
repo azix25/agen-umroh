@@ -53,7 +53,7 @@ main{width:min(1050px,100%);margin:-86px auto 0;padding:0 24px 38px;position:rel
 .choice:hover{transform:translateY(-4px);border-color:#d3bf9a;box-shadow:0 18px 40px rgba(23,47,56,.12)}
 .choice:focus-visible{outline:3px solid rgba(201,166,107,.7);outline-offset:4px}
 .choice-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid #d8c49e;border-radius:50%;color:#927347;font:700 16px "Playfair Display",serif;background:#fbf8f1}
+.mark{width:48px;height:48px;display:grid;place-items:center;overflow:hidden;border:1px solid #d8c49e;border-radius:50%;color:#927347;font:700 16px "Playfair Display",serif;background:#fbf8f1;flex:0 0 48px}.mark img{display:none;width:100%;height:100%;padding:5px;object-fit:contain;border-radius:50%}.mark.has-logo img{display:block}.mark.has-logo .mark-fallback{display:none}
 .tag{font-size:9px;font-weight:700;letter-spacing:1.4px;color:#8b7047}
 .choice h3{font:700 25px "Playfair Display",serif;margin:22px 0 9px;letter-spacing:.15px;color:var(--navy)}
 .choice p{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 23px;max-width:390px}
@@ -115,13 +115,13 @@ footer a{color:#7d704f;text-decoration:underline;text-underline-offset:2px}
  </div>
  <div class="choices">
   <a class="choice choice-darul" href="darul-haramain.html">
-   <div class="choice-top"><span class="mark" aria-hidden="true">DH</span><span class="tag">KATALOG PERJALANAN</span></div>
+   <div class="choice-top"><span class="mark" data-logo-bucket="darul-haramain-images" aria-hidden="true"><img alt=""><span class="mark-fallback">DH</span></span><span class="tag">KATALOG PERJALANAN</span></div>
    <h3>DARUL HAROMAIN</h3>
    <p>Lihat pilihan paket, fasilitas, harga, dan jadwal keberangkatan Darul Haromain.</p>
    <span class="open">Jelajahi Katalog <span class="arrow" aria-hidden="true">→</span></span>
   </a>
   <a class="choice choice-rohman" href="rohman-umroh.html">
-   <div class="choice-top"><span class="mark" aria-hidden="true">HK</span><span class="tag">KATALOG PERJALANAN</span></div>
+   <div class="choice-top"><span class="mark" data-logo-bucket="rohman-umroh-images" aria-hidden="true"><img alt=""><span class="mark-fallback">HK</span></span><span class="tag">KATALOG PERJALANAN</span></div>
    <h3>HARAMAINKU</h3>
    <p>Lihat pilihan paket, fasilitas, harga, dan jadwal keberangkatan Haramainku.</p>
    <span class="open">Jelajahi Katalog <span class="arrow" aria-hidden="true">→</span></span>
@@ -130,6 +130,31 @@ footer a{color:#7d704f;text-decoration:underline;text-underline-offset:2px}
  <p class="assurance">Pilih katalog untuk melihat detail perjalanan dan informasi selengkapnya.</p>
 </main>
 <footer>© <span id="year"></span> Katalog Perjalanan Umroh · Foto Masjid Nabawi oleh Syed Wali Peeran, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a><div class="support-by"><span class="support-by-label">support by:</span><div class="support-logos"><img src="images/logo-haramain.jpg" alt="Haramain KU" loading="lazy"><img src="images/logo-darul-haromain.jpg" alt="PT Darul Haromain" loading="lazy"></div></div></footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+(async()=>{
+ const SUPABASE_URL="https://nqwqlhcwiwprsbcdadhy.supabase.co";
+ const SUPABASE_KEY="sb_publishable_HSLy26SUHWwpow0smZrB2Q_sNchYRDx";
+ const loadClient=async()=>{
+  if(window.supabase?.createClient)return true;
+  for(const src of ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js","https://unpkg.com/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"]){
+   const loaded=await new Promise(resolve=>{const script=document.createElement("script");script.src=src;script.onload=()=>resolve(true);script.onerror=()=>resolve(false);document.head.appendChild(script)});
+   if(loaded&&window.supabase?.createClient)return true;
+  }
+  return false;
+ };
+ if(!await loadClient())return;
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ document.querySelectorAll(".mark[data-logo-bucket]").forEach(mark=>{
+  const img=mark.querySelector("img");
+  const bucket=mark.dataset.logoBucket;
+  if(!img||!bucket)return;
+  const {data}=client.storage.from(bucket).getPublicUrl("logo-main");
+  img.addEventListener("load",()=>mark.classList.add("has-logo"),{once:true});
+  img.addEventListener("error",()=>{mark.classList.remove("has-logo");img.removeAttribute("src")},{once:true});
+  img.src=data.publicUrl+"?v="+Date.now();
+ });
+})();
+</script>
 </body>
 </html>
