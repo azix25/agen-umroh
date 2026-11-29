@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const SUPABASE_URL = "https://nqwqlhcwiwprsbcdadhy.supabase.co";
   const SUPABASE_KEY = "sb_publishable_HSLy26SUHWwpow0smZrB2Q_sNchYRDx";
   const CATALOG = document.body.dataset.catalog === "rohman" ? "rohman" : "darul";
-  const CATALOG_NAME = CATALOG === "rohman" ? "ROHMAN UMROH" : "DARUL HAROMAIN";
+  const CATALOG_NAME = CATALOG === "rohman" ? "HARAMAINKU" : "DARUL HAROMAIN";
   const BUCKET = CATALOG === "rohman" ? "rohman-umroh-images" : "darul-haramain-images";
 
   const menu = document.querySelector(".menu-toggle");
