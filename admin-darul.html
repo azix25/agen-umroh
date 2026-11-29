@@ -96,6 +96,67 @@ body.package-modal-open{overflow:hidden}
 
 
 .package-modal-field select.package-choice-select{width:100%;min-height:48px;padding:11px 38px 11px 12px;border:1px solid #d6ddd6;border-radius:7px;background:#fff;color:#243c43;font:500 14px "DM Sans",sans-serif}.package-modal-field input.package-choice-custom[hidden]{display:none!important}
+
+/* Admin UI refinement: visual consistency, readable forms, and mobile comfort. */
+.admin-page{padding:26px 18px 54px;background:linear-gradient(180deg,#f5f7f5 0%,#edf1ee 100%)}
+.admin-wrap{max-width:1160px}
+.admin-topbar{padding:18px 24px;background:linear-gradient(115deg,#102b36 0%,#1b414b 100%);border:1px solid #254650;border-radius:14px;box-shadow:0 12px 30px rgba(16,43,54,.13)}
+.admin-brand strong{color:#fff;font-size:14px;letter-spacing:1.2px}
+.admin-brand small{color:#d1b987;letter-spacing:1.5px}
+.admin-brand .brand-mark{background:#c9a66b;color:#102b36;font-weight:800}
+.admin-back{color:#e7d2a9}
+.admin-back:hover{color:#fff}
+.admin-card{padding:28px;border:1px solid #e1e7e1;border-radius:15px;box-shadow:0 8px 24px rgba(20,48,53,.055)}
+#login-panel{max-width:680px;margin:34px auto;padding:34px}
+#login-panel h1{font-size:clamp(27px,4vw,36px);letter-spacing:-.4px}
+#login-panel>p{max-width:540px;margin-bottom:24px}
+.admin-form{max-width:none;gap:17px}
+.admin-form label,.upload-row label,.package-edit-row label{display:block;font-size:12px;letter-spacing:.15px}
+.admin-form input,.upload-row input,.package-edit-row input{min-height:47px;border:1px solid #d8e0d9;border-radius:9px;padding:12px 14px;transition:border-color .18s,box-shadow .18s}
+.admin-form input:focus,.upload-row input:focus,.package-edit-row input:focus,.package-modal-field input:focus,.package-modal-field textarea:focus,.package-modal-field select:focus{outline:none;border-color:#b18c52;box-shadow:0 0 0 3px rgba(201,166,107,.16)}
+.admin-btn{min-height:44px;border-radius:9px;padding:12px 18px;letter-spacing:.1px}
+.admin-btn:focus-visible,.admin-nav a:focus-visible,.package-modal-close:focus-visible{outline:3px solid rgba(201,166,107,.55);outline-offset:2px}
+#login-button{margin-top:3px}
+#dashboard{background:transparent;border:0;box-shadow:none;padding:0}
+#dashboard>.admin-section-head{align-items:center;padding:26px 28px;margin-bottom:16px;border-radius:14px;background:#fff;border:1px solid #e1e7e1;box-shadow:0 8px 24px rgba(20,48,53,.045)}
+#dashboard>.admin-section-head h1{margin-bottom:6px}
+.admin-nav{padding:5px 0;margin-bottom:16px}
+.admin-nav a{min-height:42px;border-radius:9px;padding:11px 16px}
+.admin-card .admin-card{box-shadow:none;background:#fff}
+.images-panel,.packages-panel{padding:26px}
+.admin-section-head h2{font-size:23px}
+.admin-section-icon{border-radius:11px;background:#f4eddf}
+.admin-tip{border-radius:10px;padding:14px 16px}
+.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.upload-row{padding:18px;border:1px solid #e3e8e2;border-radius:12px;background:#fbfcfa;transition:box-shadow .18s,border-color .18s}
+.upload-row:hover{border-color:#d1b98f;box-shadow:0 7px 20px rgba(20,48,53,.055)}
+.upload-row img{height:230px;border:1px solid #e4e9e3;border-radius:9px;background:#f1f4f0}
+.upload-row input{background:#fff}
+.admin-status{font-size:12px;line-height:1.65}
+#package-editor.package-editor{gap:16px}
+.package-summary-card{padding:20px;border-radius:13px;transition:transform .18s,border-color .18s,box-shadow .18s}
+.package-summary-card:hover{transform:translateY(-2px);border-color:#d4bd96;box-shadow:0 10px 24px rgba(16,43,54,.075)}
+.package-summary-top h3{font-size:17px}
+.package-summary-name{font-weight:700}
+.package-edit-trigger{border-radius:9px}
+.package-modal-dialog{border-radius:17px}
+.package-modal-field input,.package-modal-field textarea,.package-modal-field select.package-choice-select{border-radius:9px}
+@media(max-width:700px){
+ .admin-page{padding:12px 10px 30px}
+ .admin-topbar{padding:15px 14px;border-radius:12px}
+ .admin-brand{gap:9px;min-width:0}
+ .admin-brand strong{font-size:11px;letter-spacing:.7px}
+ .admin-brand small{font-size:8px;letter-spacing:1px}
+ #login-panel{margin:18px auto;padding:22px 18px}
+ #dashboard>.admin-section-head{padding:20px 17px;align-items:flex-start}
+ .admin-card{padding:19px}
+ .images-panel,.packages-panel{padding:18px}
+ .admin-grid{grid-template-columns:1fr}
+ .upload-row img{height:205px}
+ .admin-nav a{flex:1;justify-content:center;padding:10px 9px;font-size:11px}
+}
+@media(min-width:701px) and (max-width:980px){.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js" defer></script>
 <script src="js/admin.js?v=20261129-audit1" defer></script>
