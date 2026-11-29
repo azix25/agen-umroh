@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#102b36">
-<title>Panel Admin | Darul Haromain &amp; Rohman Umroh</title>
+<title>Panel Admin | Darul Haromain &amp; Haramainku</title>
 <style>
 :root{color-scheme:light;--ink:#172f38;--deep:#102b36;--gold:#c9a66b;--line:#e5e8e4;--muted:#718087;--bg:#f2f4f1}
 *{box-sizing:border-box}
@@ -32,7 +32,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif
 </header>
 <nav class="switcher" aria-label="Pilih panel admin">
 <button type="button" data-admin="darul" aria-pressed="true">Admin Darul Haromain</button>
-<button type="button" data-admin="rohman" aria-pressed="false">Admin Rohman Umroh</button>
+<button type="button" data-admin="rohman" aria-pressed="false">Admin Haramainku</button>
 </nav>
 <section class="frame-wrap" aria-label="Panel pengelolaan terpilih">
 <iframe class="admin-frame" id="admin-frame" title="Panel Admin Darul Haromain" src="admin-darul.html" loading="eager"></iframe>
@@ -45,7 +45,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif
   const buttons=Array.from(document.querySelectorAll("[data-admin]"));
   const panels={
     darul:{src:"admin-darul.html",title:"Panel Admin Darul Haromain"},
-    rohman:{src:"admin-rohman.html",title:"Panel Admin Rohman Umroh"}
+    rohman:{src:"admin-rohman.html",title:"Panel Admin Haramainku"}
   };
   buttons.forEach(function(button){
     button.addEventListener("click",function(){
